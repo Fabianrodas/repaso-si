@@ -2,9 +2,11 @@ import raw from "../data/is2/questions.json";
 import type { Question } from "../quiz/engine";
 import { pad3, type Subject } from "./types";
 
-export const IS2: Subject = {
-  id: "is2",
-  base: "/is2",
+export const IS2_P1: Subject = {
+  id: "is2-p1",
+  course: "is2",
+  parcial: 1,
+  base: "/is2/p1",
   name: "Ingeniería de Software II",
   short: "IS2",
   unit: "Tema",

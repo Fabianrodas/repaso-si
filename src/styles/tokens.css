@@ -1,132 +1,115 @@
-/* Hoja de respuestas: papel sobre un escritorio, tinta color vino (el de la UEES),
-   grafito para lo que marcas y bolígrafo rojo/verde para calificar. */
+/* Una hoja de respuestas tranquila: gris claro neutro, papel blanco y una sola tinta por materia
+   (vino para Sistemas Inteligentes, azul marino para Ingeniería de Software II) que solo aparece
+   en lo que está marcado o activo. Verde y rojo, apagados, solo para calificar. */
 :root {
-  --desk: #efedea;
-  --sheet: #ffffff;
-  --sheet-2: #f7f6f3;
-  --ink: #7a1f33;            /* texto y bordes de acento */
-  --ink-strong: #5f1527;
-  --ink-fill: #7a1f33;       /* fondos llenos: botón principal, burbuja marcada, progreso */
-  --ink-fill-hover: #5f1527;
-  --ink-line: #ddd0cc;
-  --ink-wash: #f4efec;
-  --bub-line: #7a1f33;
-  --bub-text: #7a1f33;
-  --graphite: #29282c;
-  --muted: #5d5b61;
-  --faint: #8a888e;
-  --rule: #e1ded9;
-  --pen-red: #b8282e;
-  --pen-red-wash: #fceeee;
-  --pen-green: #1d7449;
-  --pen-green-wash: #eaf5ee;
-  --pencil: #333236;
-  --switch-off: #cfccc6;
-  --on-ink: #ffffff;
-  --shadow: 0 1px 0 rgba(41, 40, 44, 0.05), 0 10px 30px -20px rgba(41, 40, 44, 0.35);
+  --bg: #f5f5f3;
+  --surface: #ffffff;
+  --surface-2: #f0f0ed;
+  --line: #e5e4e0;
+  --line-strong: #cfcec9;
+  --text: #232227;
+  --muted: #66656c;
+  --faint: #9a999e;
+
+  --accent: #8a3a4c;          /* texto y bordes activos */
+  --accent-fill: #8a3a4c;     /* fondos llenos: botón principal, burbuja marcada */
+  --accent-hover: #722f3e;
+  --accent-soft: #f6eff1;
+  --accent-line: #e2d0d5;
+
+  --ok: #2e7650;
+  --ok-soft: #eef6f1;
+  --bad: #ad3b3b;
+  --bad-soft: #fbf0f0;
+  --on-accent: #ffffff;
+  --switch-off: #d3d2cd;
+  --scrim: rgba(20, 20, 24, 0.42);
 
   --font: "Archivo Variable", "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
-  --r-sm: 8px;
-  --r: 12px;
-  --r-lg: 16px;
-  --wrap: 1720px;
-  --gut: clamp(16px, 3.4vw, 56px);
-  --head-h: 62px;
+  --r-sm: 7px;
+  --r: 10px;
+  --r-lg: 14px;
+  --wrap: 1120px;
+  --wrap-wide: 1720px;
+  --gut: clamp(16px, 3.4vw, 48px);
+  --head-h: 56px;
   --vh: 1vh;
   color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --desk: #121214;
-    --sheet: #1b1b1e;
-    --sheet-2: #232327;
-    --ink: #cd6878;
-    --ink-strong: #dd8592;
-    --ink-fill: #a83a52;
-    --ink-fill-hover: #b84862;
-    --ink-line: #4a2a32;
-    --ink-wash: #261b1e;
-    --bub-line: #b84a5e;
-    --bub-text: #ece9e4;
-    --graphite: #ece9e4;
-    --muted: #aeabb1;
-    --faint: #858389;
-    --rule: #2e2e33;
-    --pen-red: #ff7a72;
-    --pen-red-wash: #35201f;
-    --pen-green: #67cc93;
-    --pen-green-wash: #1a2e23;
-    --pencil: #ece9e4;
-    --switch-off: #46464d;
-    --on-ink: #ffffff;
-    --shadow: 0 1px 0 rgba(0, 0, 0, 0.3), 0 12px 32px -18px rgba(0, 0, 0, 0.7);
+    --bg: #151517;
+    --surface: #1c1c1f;
+    --surface-2: #232326;
+    --line: #2b2b2f;
+    --line-strong: #3d3d42;
+    --text: #e9e7e4;
+    --muted: #a4a2a8;
+    --faint: #737278;
+    --accent: #d3909e;
+    --accent-fill: #96495b;
+    --accent-hover: #a65569;
+    --accent-soft: #261d20;
+    --accent-line: #4a2e35;
+    --ok: #79c69b;
+    --ok-soft: #19271f;
+    --bad: #ec8a83;
+    --bad-soft: #2d1d1c;
+    --switch-off: #45454a;
+    --scrim: rgba(0, 0, 0, 0.6);
     color-scheme: dark;
   }
 }
-
 :root[data-theme="dark"] {
-  --desk: #121214;
-  --sheet: #1b1b1e;
-  --sheet-2: #232327;
-  --ink: #cd6878;
-  --ink-strong: #dd8592;
-  --ink-fill: #a83a52;
-  --ink-fill-hover: #b84862;
-  --ink-line: #4a2a32;
-  --ink-wash: #261b1e;
-  --bub-line: #b84a5e;
-  --bub-text: #ece9e4;
-  --graphite: #ece9e4;
-  --muted: #aeabb1;
-  --faint: #858389;
-  --rule: #2e2e33;
-  --pen-red: #ff7a72;
-  --pen-red-wash: #35201f;
-  --pen-green: #67cc93;
-  --pen-green-wash: #1a2e23;
-  --pencil: #ece9e4;
-  --switch-off: #46464d;
-  --on-ink: #ffffff;
-  --shadow: 0 1px 0 rgba(0, 0, 0, 0.3), 0 12px 32px -18px rgba(0, 0, 0, 0.7);
+  --bg: #151517;
+  --surface: #1c1c1f;
+  --surface-2: #232326;
+  --line: #2b2b2f;
+  --line-strong: #3d3d42;
+  --text: #e9e7e4;
+  --muted: #a4a2a8;
+  --faint: #737278;
+  --accent: #d3909e;
+  --accent-fill: #96495b;
+  --accent-hover: #a65569;
+  --accent-soft: #261d20;
+  --accent-line: #4a2e35;
+  --ok: #79c69b;
+  --ok-soft: #19271f;
+  --bad: #ec8a83;
+  --bad-soft: #2d1d1c;
+  --switch-off: #45454a;
+  --scrim: rgba(0, 0, 0, 0.6);
   color-scheme: dark;
 }
 
-/* Ingeniería de Software II: la misma hoja, con tinta azul marino (el de sus diapositivas).
-   Se aplica a toda la página (html[data-subject="is2"]) o solo a una tarjeta del selector. */
+/* Ingeniería de Software II: la misma hoja con tinta azul marino.
+   Se aplica a toda la página (html[data-subject="is2"]) o solo a una fila de la lista de materias. */
 [data-subject="is2"] {
-  --ink: #26336b;
-  --ink-strong: #1b2552;
-  --ink-fill: #26336b;
-  --ink-fill-hover: #1b2552;
-  --ink-line: #cfd3e4;
-  --ink-wash: #eef0f8;
-  --bub-line: #26336b;
-  --bub-text: #26336b;
+  --accent: #3a4787;
+  --accent-fill: #3a4787;
+  --accent-hover: #2e3970;
+  --accent-soft: #eff1f8;
+  --accent-line: #d3d7e9;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"])[data-subject="is2"],
   :root:not([data-theme="light"]) [data-subject="is2"] {
-    --ink: #93a3e8;
-    --ink-strong: #b0bcf2;
-    --ink-fill: #3e4f9f;
-    --ink-fill-hover: #4b5db2;
-    --ink-line: #2d3354;
-    --ink-wash: #1b1e2c;
-    --bub-line: #5d70c6;
-    --bub-text: #ece9e4;
+    --accent: #a2aee6;
+    --accent-fill: #4b59a2;
+    --accent-hover: #5865b0;
+    --accent-soft: #1d2030;
+    --accent-line: #2f3555;
   }
 }
 :root[data-theme="dark"][data-subject="is2"],
 :root[data-theme="dark"] [data-subject="is2"] {
-  --ink: #93a3e8;
-  --ink-strong: #b0bcf2;
-  --ink-fill: #3e4f9f;
-  --ink-fill-hover: #4b5db2;
-  --ink-line: #2d3354;
-  --ink-wash: #1b1e2c;
-  --bub-line: #5d70c6;
-  --bub-text: #ece9e4;
+  --accent: #a2aee6;
+  --accent-fill: #4b59a2;
+  --accent-hover: #5865b0;
+  --accent-soft: #1d2030;
+  --accent-line: #2f3555;
 }

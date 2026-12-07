@@ -1,8 +1,8 @@
-import { SITE } from "../subjects";
-import type { Subject } from "../subjects/types";
+import { courseOf, SITE } from "../subjects";
+import type { Course, Subject } from "../subjects/types";
 import { useLinkClick } from "../lib/router";
 import { useTheme } from "../lib/theme";
-import { GitHub, Grid, Moon, Sun } from "./Icons";
+import { GitHub, Moon, Sun } from "./Icons";
 
 const NAV = [
   { p: "/", label: "Practicar", match: (p: string) => p === "/" || p === "/quiz" || p === "/resultados" },
@@ -10,23 +10,36 @@ const NAV = [
   { p: "/diapositivas", label: "Diapositivas", short: "Diapos", match: (p: string) => p.startsWith("/diapositivas") },
 ];
 
-export function Header({ subject, sub }: { subject: Subject | null; sub: string }) {
+/** Migas: Repaso UEES / Materia / Parcial. Cada nivel lleva a su página. */
+export function Header({ course, subject, sub }: { course: Course | null; subject: Subject | null; sub: string }) {
   const onLink = useLinkClick();
   const { theme, toggle } = useTheme();
+  const c = subject ? courseOf(subject) : course;
   return (
-    <header className={`top ${subject ? "" : "is-root"}`}>
+    <header className="top">
       <div className="wrap top-row">
-        {subject ? (
-          <a href={subject.base} className="mark" onClick={onLink} aria-label={`${subject.name}, inicio`}>
-            <span className="mark-bub" aria-hidden="true">{subject.short}</span>
-            <span className="mark-name">{subject.name}</span>
+        <nav className="crumbs" aria-label="Ubicación">
+          <a href="/" onClick={onLink} className="crumb-home" aria-current={!c ? "page" : undefined}>
+            <span className="logo" aria-hidden="true" />
+            <span className="crumb-site">{SITE.title}</span>
           </a>
-        ) : (
-          <a href="/" className="mark is-root" onClick={onLink} aria-label={`${SITE.title}, elegir materia`}>
-            <span className="mark-bub" aria-hidden="true">R</span>
-            <span className="mark-name">{SITE.title}</span>
-          </a>
-        )}
+          {c ? (
+            <>
+              <span className="crumb-sep" aria-hidden="true">/</span>
+              <a href={c.base} onClick={onLink} aria-current={!subject ? "page" : undefined}>
+                <span className="crumb-long">{c.name}</span><span className="crumb-short">{c.short}</span>
+              </a>
+            </>
+          ) : null}
+          {subject ? (
+            <>
+              <span className="crumb-sep" aria-hidden="true">/</span>
+              <a href={subject.base} onClick={onLink} aria-current={sub === "/" ? "page" : undefined}>
+                <span className="crumb-long">Parcial {subject.parcial}</span><span className="crumb-short">P{subject.parcial}</span>
+              </a>
+            </>
+          ) : null}
+        </nav>
         {subject ? (
           <nav className="nav" aria-label="Secciones">
             {NAV.map((n) => (
@@ -36,13 +49,8 @@ export function Header({ subject, sub }: { subject: Subject | null; sub: string 
             ))}
           </nav>
         ) : null}
-        {subject ? (
-          <a href="/" className="switch-subj" onClick={onLink} aria-label="Cambiar de materia" title="Cambiar de materia">
-            <Grid size={18} /><span>Materias</span>
-          </a>
-        ) : null}
         <button type="button" className="theme" onClick={toggle} aria-label={theme === "dark" ? "Cambiar a modo claro" : "Cambiar a modo oscuro"}>
-          {theme === "dark" ? <Sun /> : <Moon />}
+          {theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}
         </button>
       </div>
     </header>
@@ -53,8 +61,8 @@ export function Footer() {
   return (
     <footer className="foot">
       <div className="wrap foot-row">
-        <p>Hecho por <strong>{SITE.author}</strong></p>
-        <a href={SITE.github} target="_blank" rel="noopener noreferrer"><GitHub size={16} /> {SITE.githubLabel}</a>
+        <p>Hecho por {SITE.author}</p>
+        <a href={SITE.github} target="_blank" rel="noopener noreferrer"><GitHub size={15} /> {SITE.githubLabel}</a>
       </div>
     </footer>
   );

@@ -4,7 +4,7 @@ import { HlsPlayer } from "../components/HlsPlayer";
 import { useSubject } from "../subjects";
 import type { Subject } from "../subjects/types";
 
-const posKey = (s: Subject) => (s.id === "si" ? "si-video-positions-v2" : `${s.storage}-video-positions-v1`);
+const posKey = (s: Subject) => (s.storage === "si" ? "si-video-positions-v2" : `${s.storage}-video-positions-v1`);
 const unitLabel = (s: Subject, w: number) => `${s.unitWord === "tema" ? "del Tema" : "de la Week"} ${w}`;
 
 function Player({ w }: { w: number }) {
@@ -27,7 +27,7 @@ export default function Videos({ query }: { query: URLSearchParams }) {
         <div className="vinfo">
           <div>
             <h2>{s.unit} {w}: {s.unitShort[w]}</h2>
-            <p>{meta.dur} min · subtítulos en español</p>
+            <p>{meta.dur} min, con subtítulos en español</p>
           </div>
           <button type="button" className="btn" onClick={() => navigate(href(`/diapositivas?p=${s.unitPages[w]}`))}>Ver diapositivas</button>
         </div>

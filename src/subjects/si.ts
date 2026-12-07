@@ -2,9 +2,11 @@ import raw from "../data/si/questions.json";
 import type { Question } from "../quiz/engine";
 import { pad3, type Subject } from "./types";
 
-export const SI: Subject = {
-  id: "si",
-  base: "/si",
+export const SI_P1: Subject = {
+  id: "si-p1",
+  course: "si",
+  parcial: 1,
+  base: "/si/p1",
   name: "Sistemas Inteligentes",
   short: "SI",
   unit: "Week",

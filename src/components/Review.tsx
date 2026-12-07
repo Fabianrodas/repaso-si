@@ -36,9 +36,8 @@ export function ReviewBlock({ r, storage }: { r: Review; storage: string }) {
         <HlsPlayer src={r.src} subs={r.subs} poster={r.poster} label={r.title} posKey={`${storage}-review-position-v1`} posId="final" videoRef={video} />
       </div>
       <div className="rf-info">
-        <p className="rf-kicker">Repaso final · {r.dur} min</p>
         <h2 id="rf-title" className="rf-title">{r.title}</h2>
-        <p className="rf-blurb">{r.blurb}</p>
+        <p className="rf-blurb">{r.blurb} <span className="rf-dur">{r.dur} min.</span></p>
         <ol className="rf-chapters" aria-label="Capítulos">
           {r.chapters.map((c, i) => (
             <li key={c.t}>

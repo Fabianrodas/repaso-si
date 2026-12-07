@@ -1,13 +1,15 @@
 # Repaso UEES · Sistemas Inteligentes e Ingeniería de Software II
 
-App web para repasar dos materias. La página de inicio (`/`) deja elegir la materia:
+App web para repasar dos materias. La página de inicio (`/`) deja elegir la materia y, dentro de ella (`/si`, `/is2`), el parcial:
 
-| Materia | Ruta | Unidades | Preguntas | Videos | Diapositivas |
-| --- | --- | --- | --- | --- | --- |
-| Sistemas Inteligentes | `/si` | Weeks 1 a 7 | 140 | 7 | 273 |
-| Ingeniería de Software II | `/is2` | Temas 1 a 8 | 160 | 8 | 289 |
+| Materia | Parcial 1 | Unidades | Preguntas | Videos | Diapositivas | Parcial 2 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Sistemas Inteligentes | `/si/p1` | Weeks 1 a 7 | 140 | 7 | 273 | pendiente |
+| Ingeniería de Software II | `/is2/p1` | Temas 1 a 8 | 160 | 8 | 289 | pendiente |
 
-En cada materia:
+Para agregar el Parcial 2 de una materia: crear su configuración (como `src/subjects/si.ts`, con `id: "si-p2"`, `parcial: 2`, `base: "/si/p2"` y su propio `storage`, por ejemplo `"si-p2"`) y ponerla en `subject` de ese parcial en `COURSES` (`src/subjects/index.ts`). Mientras sea `null`, el parcial aparece como «Todavía sin contenido».
+
+En cada parcial:
 
 - **Practicar**: lección de 20 preguntas por unidad, 20 preguntas al azar o el banco completo. Cada pregunta vale de 2 a 5 puntos y la nota final es sobre 100 (se aprueba con 70). Al terminar puedes repasar solo las falladas.
 - **Videos**: un video narrado por unidad, con subtítulos en español.
@@ -15,7 +17,7 @@ En cada materia:
 
 En cada materia, la página principal tiene además el **Repaso final**: un video de ~40 minutos con los conceptos más importantes y capítulos que saltan a cada parte (`review` en `src/subjects/si.ts` e `is2.ts`; videos en `public/media/videos/final` y `public/media/is2/videos/final`).
 
-Las rutas antiguas (`/quiz`, `/videos`, `/diapositivas`, `/resultados`) redirigen a `/si/...`.
+Las rutas antiguas redirigen al Parcial 1: `/quiz`, `/videos`, `/diapositivas` y `/resultados` van a `/si/p1/...`, y `/si/videos` o `/is2/quiz` a `/si/p1/videos` o `/is2/p1/quiz`. El avance guardado del Parcial 1 se conserva (usa las mismas claves de localStorage que antes).
 
 Todas las preguntas salen de las diapositivas originales del curso y son independientes entre sí. Es solo frontend: el avance, las notas, el tema y la posición de cada video se guardan en el navegador (localStorage).
 
@@ -35,7 +37,7 @@ npm run preview   # sirve dist/ en http://localhost:4173
 - **Desde GitHub**: Netlify lee `netlify.toml` (comando `npm run build`, carpeta `dist`).
 - **Netlify Drop**: `npm run build` y arrastra la carpeta `dist/` a https://app.netlify.com/drop.
 
-`public/_redirects` hace que todas las rutas (/si/videos, /is2/diapositivas…) funcionen al recargar, y `public/_headers` define caché y cabeceras de seguridad.
+`public/_redirects` hace que todas las rutas (/si/p1/videos, /is2/p1/diapositivas…) funcionen al recargar, y `public/_headers` define caché y cabeceras de seguridad.
 
 ## Dónde cambiar cosas
 

@@ -1,6 +1,6 @@
 import type { Question } from "../quiz/engine";
 
-export type SubjectId = "si" | "is2";
+export type CourseId = "si" | "is2";
 
 export type VideoMeta = { u: number; dur: string; seconds: number };
 
@@ -15,11 +15,15 @@ export type Review = {
   chapters: { t: number; label: string; sub: string }[];
 };
 
-/** Todo lo que cambia entre materias: unidades, videos, diapositivas, preguntas y claves de almacenamiento. */
+/** El contenido de un parcial de una materia: unidades, videos, diapositivas, preguntas y claves de almacenamiento. */
 export type Subject = {
-  id: SubjectId;
-  /** Prefijo de las rutas: /si o /is2. */
+  /** Único por parcial: si-p1, is2-p2… */
+  id: string;
+  course: CourseId;
+  parcial: number;
+  /** Prefijo de las rutas: /si/p1, /is2/p2… */
   base: string;
+  /** Nombre de la materia. */
   name: string;
   /** Texto de la burbuja del logo. */
   short: string;
@@ -47,6 +51,17 @@ export type Subject = {
   storage: string;
   favicon: string;
   review?: Review;
+};
+
+/** Una materia y sus parciales. Un parcial sin contenido todavía (subject: null) aparece como «próximamente». */
+export type Course = {
+  id: CourseId;
+  name: string;
+  short: string;
+  /** /si o /is2: página para elegir el parcial. */
+  base: string;
+  favicon: string;
+  parts: { n: number; subject: Subject | null }[];
 };
 
 export const pad3 = (n: number) => String(n).padStart(3, "0");
