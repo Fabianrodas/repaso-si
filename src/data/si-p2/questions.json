@@ -1,0 +1,2251 @@
+[
+ {
+  "id": "w9-01",
+  "w": 9,
+  "topic": "Librerías",
+  "type": "mc",
+  "pts": 3,
+  "q": "¿Qué módulo de scikit-learn contiene la clase LinearRegression?",
+  "options": [
+   "sklearn.linear_model",
+   "sklearn.metrics",
+   "sklearn.model_selection",
+   "sklearn.preprocessing"
+  ],
+  "answer": 0,
+  "explain": "Se importa con «from sklearn import linear_model» y se crea con linear_model.LinearRegression().",
+  "src": "Week 9 · Building a linear regression model",
+  "page": 5
+ },
+ {
+  "id": "w9-02",
+  "w": 9,
+  "topic": "Métricas de regresión",
+  "type": "multi",
+  "pts": 3,
+  "q": "¿Qué funciones se importan de sklearn.metrics para evaluar la regresión del ejemplo?",
+  "options": [
+   "mean_squared_error",
+   "r2_score",
+   "root_mean_squared_error",
+   "confusion_matrix",
+   "train_test_split"
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ],
+  "explain": "Se importan root_mean_squared_error, mean_squared_error y r2_score. confusion_matrix es de clasificación y train_test_split está en model_selection.",
+  "src": "Week 9 · Building a linear regression model",
+  "page": 5
+ },
+ {
+  "id": "w9-03",
+  "w": 9,
+  "topic": "Exploración",
+  "type": "mc",
+  "pts": 3,
+  "q": "¿Qué gráfico se usa para ver la tendencia entre los años de experiencia y el salario antes de entrenar?",
+  "options": [
+   "Un diagrama de dispersión (kind='scatter')",
+   "Un histograma",
+   "Un diagrama de pastel",
+   "Un mapa de calor"
+  ],
+  "answer": 0,
+  "explain": "dfSalaries.plot(x='YearsExperience', y='Salary', kind='scatter'): los puntos suben casi en línea recta.",
+  "src": "Week 9 · Building a linear regression model",
+  "page": 7
+ },
+ {
+  "id": "w9-04",
+  "w": 9,
+  "topic": "División del dataset",
+  "type": "input",
+  "pts": 4,
+  "q": "Con train_test_split(test_size=0.2), ¿cuántas filas quedan para prueba si el dataset tiene 30 filas?",
+  "answer": [
+   "6"
+  ],
+  "numeric": true,
+  "placeholder": "Escribe un número",
+  "explain": "El 20 % de 30 es 6. Las otras 24 van a entrenamiento.",
+  "src": "Week 9 · Building a linear regression model",
+  "page": 8
+ },
+ {
+  "id": "w9-05",
+  "w": 9,
+  "topic": "reshape",
+  "type": "mc",
+  "pts": 4,
+  "q": "¿Para qué se usa reshape(-1, 1) sobre la columna YearsExperience?",
+  "options": [
+   "Para convertirla en una matriz de una sola columna, el formato que espera scikit-learn",
+   "Para ordenar los valores de menor a mayor",
+   "Para eliminar los valores faltantes",
+   "Para normalizar los valores entre -1 y 1"
+  ],
+  "answer": 0,
+  "explain": "scikit-learn espera una matriz: filas = muestras, columnas = features. -1 significa «calcula las filas» y 1 pide una columna.",
+  "src": "Week 9 · Building a linear regression model",
+  "page": 8
+ },
+ {
+  "id": "w9-06",
+  "w": 9,
+  "topic": "Parámetros aprendidos",
+  "type": "match",
+  "pts": 3,
+  "q": "Relaciona cada atributo del modelo con su significado.",
+  "pairs": [
+   [
+    "coef_",
+    "Pendiente: cuánto cambia ŷ por cada unidad de x"
+   ],
+   [
+    "intercept_",
+    "Valor de ŷ cuando x vale 0"
+   ]
+  ],
+  "explain": "coef_ es el coeficiente (pendiente) y intercept_ el intercepto de la recta.",
+  "extra": [
+   "Error cuadrático medio del modelo"
+  ],
+  "src": "Week 9 · Building a linear regression model",
+  "page": 10
+ },
+ {
+  "id": "w9-07",
+  "w": 9,
+  "topic": "Predicción",
+  "type": "input",
+  "pts": 5,
+  "q": "Un modelo aprendió coef_ = 9 000 e intercept_ = 26 000. ¿Qué salario predice para 3 años de experiencia?",
+  "answer": [
+   "53000"
+  ],
+  "numeric": true,
+  "placeholder": "Escribe un número",
+  "explain": "ŷ = 26 000 + 9 000 · 3 = 53 000.",
+  "src": "Week 9 · Building a linear regression model",
+  "page": 13
+ },
+ {
+  "id": "w9-08",
+  "w": 9,
+  "topic": "Evaluación",
+  "type": "mc",
+  "pts": 3,
+  "q": "¿Qué indica un R² cercano a 1 en el conjunto de prueba?",
+  "options": [
+   "Que el modelo explica casi toda la variación del salario",
+   "Que el error del modelo es muy grande",
+   "Que el modelo tiene multicolinealidad",
+   "Que hay pocos datos de entrenamiento"
+  ],
+  "answer": 0,
+  "explain": "El coeficiente de determinación mide qué proporción de la variación de y explica el modelo: cuanto más cerca de 1, mejor.",
+  "src": "Week 9 · Building a linear regression model",
+  "page": 11
+ },
+ {
+  "id": "w9-09",
+  "w": 9,
+  "topic": "Regresión múltiple",
+  "type": "mc",
+  "pts": 4,
+  "q": "¿Qué es un modelo de regresión lineal múltiple?",
+  "options": [
+   "Un modelo de regresión lineal construido con dos o más variables independientes",
+   "Varias regresiones simples entrenadas con distintos datasets",
+   "Una regresión que predice varias variables dependientes",
+   "Una regresión que usa polinomios de grado alto"
+  ],
+  "answer": 0,
+  "explain": "«A multiple linear regression model is created with two or more independent variables»: ŷ = θ₀ + θ₁x₁ + … + θₙxₙ.",
+  "src": "Week 9 · Multiple linear regression",
+  "page": 15
+ },
+ {
+  "id": "w9-10",
+  "w": 9,
+  "topic": "Regresión múltiple",
+  "type": "input",
+  "pts": 5,
+  "q": "Precio = 20 000 + 900 · m² + 5 000 · habitaciones. ¿Qué precio predice para 80 m² y 2 habitaciones?",
+  "answer": [
+   "102000"
+  ],
+  "numeric": true,
+  "placeholder": "Escribe un número",
+  "explain": "20 000 + 900 · 80 + 5 000 · 2 = 20 000 + 72 000 + 10 000 = 102 000.",
+  "src": "Week 9 · Multiple linear regression",
+  "page": 15
+ },
+ {
+  "id": "w9-11",
+  "w": 9,
+  "topic": "Estimación de parámetros",
+  "type": "match",
+  "pts": 4,
+  "q": "Relaciona cada método con su característica.",
+  "pairs": [
+   [
+    "Mínimos cuadrados ordinarios (OLS)",
+    "Calcula los coeficientes de forma directa; útil con menos de 10 000 filas"
+   ],
+   [
+    "Descenso del gradiente",
+    "Optimiza los coeficientes de forma iterativa; sirve para datasets grandes"
+   ]
+  ],
+  "explain": "OLS estima los coeficientes minimizando el MSE con una fórmula; el descenso del gradiente los ajusta paso a paso.",
+  "src": "Week 9 · Estimating linear regression parameters",
+  "page": 18
+ },
+ {
+  "id": "w9-12",
+  "w": 9,
+  "topic": "Descenso del gradiente",
+  "type": "tf",
+  "pts": 3,
+  "q": "El descenso del gradiente parte de un valor aleatorio del peso y da pasos hasta llegar al mínimo de la función de costo.",
+  "answer": true,
+  "explain": "Verdadero: el gráfico muestra el peso inicial aleatorio, los pasos de aprendizaje y el mínimo del costo.",
+  "src": "Week 9 · Estimating linear regression parameters",
+  "page": 18
+ },
+ {
+  "id": "w9-13",
+  "w": 9,
+  "topic": "Homocedasticidad",
+  "type": "mc",
+  "pts": 4,
+  "q": "¿Cuándo se dice que un modelo de regresión es homocedástico?",
+  "options": [
+   "Cuando la varianza de los errores es la misma en todo el rango de los datos",
+   "Cuando todos los errores valen cero",
+   "Cuando las variables independientes no están correlacionadas",
+   "Cuando el R² es mayor que 0.9"
+  ],
+  "answer": 0,
+  "explain": "«A homoscedastic model will have the same variance of errors over the entire range of the data»; si no, es heterocedástico.",
+  "src": "Week 9 · Homoscedasticity vs. Heteroscedasticity",
+  "page": 20
+ },
+ {
+  "id": "w9-14",
+  "w": 9,
+  "topic": "Heterocedasticidad",
+  "type": "mc",
+  "pts": 4,
+  "q": "En el gráfico de residuos, los puntos forman un embudo que se abre hacia la derecha. ¿Qué indica?",
+  "options": [
+   "Heterocedasticidad: el error crece con la predicción",
+   "Homocedasticidad perfecta",
+   "Multicolinealidad entre las variables",
+   "Que el modelo tiene R² = 1"
+  ],
+  "answer": 0,
+  "explain": "Un embudo significa que la varianza de los errores no es constante.",
+  "src": "Week 9 · Homoscedasticity vs. Heteroscedasticity",
+  "page": 21
+ },
+ {
+  "id": "w9-15",
+  "w": 9,
+  "topic": "Yellowbrick",
+  "type": "mc",
+  "pts": 3,
+  "q": "¿Qué es Yellowbrick?",
+  "options": [
+   "Una librería de visualización para machine learning que trabaja con scikit-learn",
+   "Un algoritmo de regresión",
+   "Una métrica para medir la multicolinealidad",
+   "Un dataset de salarios"
+  ],
+  "answer": 0,
+  "explain": "Yellowbrick ofrece gráficos listos para regresión, clasificación y clustering, como ResidualsPlot.",
+  "src": "Week 9 · Yellowbrick",
+  "page": 23
+ },
+ {
+  "id": "w9-16",
+  "w": 9,
+  "topic": "Gráfico de residuos",
+  "type": "order",
+  "pts": 4,
+  "q": "Ordena los pasos para mostrar el gráfico de residuos con Yellowbrick.",
+  "items": [
+   "vis = ResidualsPlot(regr)",
+   "vis.fit(X_train, Y_train)",
+   "vis.score(X_test, Y_test)",
+   "vis.show()"
+  ],
+  "explain": "Se crea el visualizador con el modelo, se ajusta con entrenamiento, se evalúa con prueba y se muestra.",
+  "src": "Week 9 · Residuals plot",
+  "page": 24
+ },
+ {
+  "id": "w9-17",
+  "w": 9,
+  "topic": "Correlación de Pearson",
+  "type": "mc",
+  "pts": 3,
+  "q": "¿Qué indica una correlación de Pearson igual a 0?",
+  "options": [
+   "Que no hay correlación lineal entre las dos variables",
+   "Que la correlación es negativa perfecta",
+   "Que las variables son idénticas",
+   "Que una variable causa la otra"
+  ],
+  "answer": 0,
+  "explain": "El coeficiente va de −1 (negativa) a 1 (positiva); 0 indica que no hay correlación.",
+  "src": "Week 9 · Pearson correlation",
+  "page": 25
+ },
+ {
+  "id": "w9-18",
+  "w": 9,
+  "topic": "Correlación de Pearson",
+  "type": "multi",
+  "pts": 4,
+  "q": "¿Cuáles de estos pares tendrían una correlación de Pearson negativa?",
+  "options": [
+   "Precio de un producto y unidades vendidas",
+   "Velocidad de un auto y tiempo de viaje",
+   "Horas de estudio y nota del examen",
+   "Área en m² y área en pies²"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "explain": "Cuando una sube y la otra baja, la correlación es negativa. Las otras dos suben juntas: correlación positiva.",
+  "src": "Week 9 · Pearson correlation",
+  "page": 25
+ },
+ {
+  "id": "w9-19",
+  "w": 9,
+  "topic": "Multicolinealidad",
+  "type": "mc",
+  "pts": 4,
+  "q": "¿Qué es la multicolinealidad?",
+  "options": [
+   "Una correlación alta entre dos o más variables independientes de una regresión múltiple",
+   "Una correlación alta entre la variable dependiente y una independiente",
+   "Que los errores no siguen una distribución normal",
+   "Que la varianza de los errores no es constante"
+  ],
+  "answer": 0,
+  "explain": "Las variables independientes muy correlacionadas no aportan información nueva por sí mismas.",
+  "src": "Week 9 · Multicollinearity",
+  "page": 27
+ },
+ {
+  "id": "w9-20",
+  "w": 9,
+  "topic": "VIF",
+  "type": "tf",
+  "pts": 3,
+  "q": "El factor de inflación de la varianza (VIF) puede tomar valores negativos.",
+  "answer": false,
+  "explain": "Falso: sus valores son positivos y empiezan en 1.",
+  "src": "Week 9 · Variance inflation factor(VIF)",
+  "page": 28
+ },
+ {
+  "id": "w10-01",
+  "w": 10,
+  "topic": "Interpretación del VIF",
+  "type": "match",
+  "pts": 4,
+  "q": "Relaciona cada valor del VIF con su interpretación.",
+  "pairs": [
+   [
+    "VIF = 1",
+    "No hay correlación con las demás variables"
+   ],
+   [
+    "1 < VIF ≤ 5",
+    "Correlación moderada"
+   ],
+   [
+    "VIF > 5",
+    "Correlación fuerte"
+   ]
+  ],
+  "explain": "Un VIF mayor que 5 indica que la variable es en gran parte redundante.",
+  "src": "Week 10 · VIF values interpretation",
+  "page": 33
+ },
+ {
+  "id": "w10-02",
+  "w": 10,
+  "topic": "Interpretación del VIF",
+  "type": "mc",
+  "pts": 3,
+  "q": "Una variable tiene VIF = 8.3. ¿Qué conviene hacer?",
+  "options": [
+   "Revisarla o quitarla, porque está fuertemente correlacionada con otras",
+   "Nada, es un valor ideal",
+   "Duplicarla para darle más peso",
+   "Convertirla en variable categórica"
+  ],
+  "answer": 0,
+  "explain": "VIF mayor que 5: correlación fuerte, multicolinealidad.",
+  "src": "Week 10 · VIF values interpretation",
+  "page": 33
+ },
+ {
+  "id": "w10-03",
+  "w": 10,
+  "topic": "Cálculo del VIF",
+  "type": "input",
+  "pts": 5,
+  "q": "Las demás variables explican el 80 % de x₁ (R²ⱼ = 0.8). ¿Cuánto vale su VIF, si VIF = 1 / (1 − R²ⱼ)?",
+  "answer": [
+   "5"
+  ],
+  "numeric": true,
+  "placeholder": "Escribe un número",
+  "explain": "1 / (1 − 0.8) = 1 / 0.2 = 5.",
+  "src": "Week 10 · Variance inflation factor(VIF)",
+  "page": 32
+ },
+ {
+  "id": "w10-04",
+  "w": 10,
+  "topic": "VIF en Python",
+  "type": "mc",
+  "pts": 3,
+  "q": "¿De qué librería se importa variance_inflation_factor en el ejemplo?",
+  "options": [
+   "statsmodels",
+   "scikit-learn",
+   "seaborn",
+   "yellowbrick"
+  ],
+  "answer": 0,
+  "explain": "from statsmodels.stats.outliers_influence import variance_inflation_factor.",
+  "src": "Week 10 · Variance inflation factor - example - 1 of 2",
+  "page": 35
+ },
+ {
+  "id": "w10-05",
+  "w": 10,
+  "topic": "VIF en Python",
+  "type": "mc",
+  "pts": 4,
+  "q": "¿Para qué se agrega la columna intercept llena de unos antes de calcular el VIF?",
+  "options": [
+   "Para representar el intercepto del modelo, como lo necesita statsmodels",
+   "Para normalizar las variables",
+   "Para eliminar los valores faltantes",
+   "Para codificar las variables categóricas"
+  ],
+  "answer": 0,
+  "explain": "«Add a constant to represent the intercept in the model». Su VIF (101.26) no se interpreta.",
+  "src": "Week 10 · Variance inflation factor - example - 2 of 2",
+  "page": 36
+ },
+ {
+  "id": "w10-06",
+  "w": 10,
+  "topic": "Supuestos",
+  "type": "multi",
+  "pts": 4,
+  "q": "¿Cuáles son supuestos de un modelo de regresión lineal?",
+  "options": [
+   "Linealidad",
+   "Homocedasticidad",
+   "Normalidad de los errores",
+   "Ausencia de multicolinealidad",
+   "Que todas las variables sean categóricas"
+  ],
+  "answer": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "explain": "Los cinco supuestos son linealidad, independencia, homocedasticidad, normalidad y no multicolinealidad.",
+  "src": "Week 10 · Assumptions of a linear regression model",
+  "page": 39
+ },
+ {
+  "id": "w10-07",
+  "w": 10,
+  "topic": "Supuestos",
+  "type": "match",
+  "pts": 5,
+  "q": "Relaciona cada supuesto con su descripción.",
+  "pairs": [
+   [
+    "Linealidad",
+    "Relación lineal entre las variables independientes y la dependiente"
+   ],
+   [
+    "Independencia",
+    "Los errores de la regresión no están correlacionados"
+   ],
+   [
+    "Homocedasticidad",
+    "La varianza de los errores es constante"
+   ],
+   [
+    "Normalidad",
+    "Los errores siguen una distribución normal"
+   ]
+  ],
+  "explain": "La no multicolinealidad pide además que las variables independientes no estén correlacionadas entre sí.",
+  "src": "Week 10 · Assumptions of a linear regression model",
+  "page": 39
+ },
+ {
+  "id": "w10-08",
+  "w": 10,
+  "topic": "Número de variables",
+  "type": "tf",
+  "pts": 3,
+  "q": "Usar muchas variables independientes sin una buena razón puede causar sobreajuste.",
+  "answer": true,
+  "explain": "Verdadero: «Using too many variables without a proper reason can lead to overfitting».",
+  "src": "Week 10 · How many independent variables do we use for a model?",
+  "page": 42
+ },
+ {
+  "id": "w10-09",
+  "w": 10,
+  "topic": "Variables categóricas",
+  "type": "tf",
+  "pts": 3,
+  "q": "Los modelos de machine learning solo pueden usar variables independientes continuas.",
+  "answer": false,
+  "explain": "Falso: pueden usar variables categóricas, pero hay que convertirlas en valores numéricos con técnicas de codificación.",
+  "src": "Week 10 · Should independent variables always be continuous?",
+  "page": 43
+ },
+ {
+  "id": "w10-10",
+  "w": 10,
+  "topic": "Ordinal encoding",
+  "type": "mc",
+  "pts": 3,
+  "q": "¿Para qué tipo de variables se usa ordinal encoding?",
+  "options": [
+   "Variables ordinales, en las que el orden importa",
+   "Variables nominales sin orden",
+   "Variables numéricas continuas",
+   "Solo para la etiqueta de la clase"
+  ],
+  "answer": 0,
+  "explain": "Por ejemplo, los días de la semana: lunes 0, martes 1, … viernes 4.",
+  "src": "Week 10 · Ordinal Encoding",
+  "page": 51
+ },
+ {
+  "id": "w10-11",
+  "w": 10,
+  "topic": "Ordinal encoding",
+  "type": "mc",
+  "pts": 4,
+  "q": "En OrdinalEncoder(categories=[['Primary', 'Secondary', 'Bachelor', 'Master']]), ¿qué número recibe 'Bachelor'?",
+  "options": [
+   "2",
+   "1",
+   "3",
+   "0"
+  ],
+  "answer": 0,
+  "explain": "La posición en la lista define el número: Primary 0, Secondary 1, Bachelor 2, Master 3.",
+  "src": "Week 10 · Ordinal Encoding - example",
+  "page": 52
+ },
+ {
+  "id": "w10-12",
+  "w": 10,
+  "topic": "Binary encoding",
+  "type": "input",
+  "pts": 4,
+  "q": "Con binary encoding, ¿cuántas columnas se necesitan como mínimo para 8 categorías?",
+  "answer": [
+   "3"
+  ],
+  "numeric": true,
+  "placeholder": "Escribe un número",
+  "explain": "log₂(8) = 3: con 3 dígitos binarios se representan 8 valores.",
+  "src": "Week 10 · Binary Encoding",
+  "page": 54
+ },
+ {
+  "id": "w10-13",
+  "w": 10,
+  "topic": "Binary encoding",
+  "type": "mc",
+  "pts": 4,
+  "q": "En el ejemplo, white es el cuarto color que aparece. ¿Cómo se codifica en las columnas color_0 a color_3?",
+  "options": [
+   "0 1 0 0",
+   "0 0 0 1",
+   "0 0 1 1",
+   "1 0 0 0"
+  ],
+  "answer": 0,
+  "explain": "Cuatro en binario es 0100.",
+  "src": "Week 10 · Binary Encoding - example",
+  "page": 55
+ },
+ {
+  "id": "w10-14",
+  "w": 10,
+  "topic": "Label encoding",
+  "type": "mc",
+  "pts": 4,
+  "q": "Con LabelEncoder, ¿qué número recibe «Cayambe» entre Guaranda, Atuntaqui, Cayambe y Babahoyo?",
+  "options": [
+   "2",
+   "0",
+   "1",
+   "3"
+  ],
+  "answer": 0,
+  "explain": "Orden alfabético: Atuntaqui 0, Babahoyo 1, Cayambe 2, Guaranda 3.",
+  "src": "Week 10 · Label Encoding",
+  "page": 57
+ },
+ {
+  "id": "w10-15",
+  "w": 10,
+  "topic": "Label encoding",
+  "type": "input",
+  "pts": 4,
+  "q": "LabelEncoder sobre ['turtle', 'pig', 'snake', 'donkey', 'monkey']: ¿qué número recibe 'snake'?",
+  "answer": [
+   "3"
+  ],
+  "numeric": true,
+  "placeholder": "Escribe un número",
+  "explain": "Alfabético: donkey 0, monkey 1, pig 2, snake 3, turtle 4. El resultado completo es [4, 2, 3, 0, 1].",
+  "src": "Week 10 · Label Encoding - example",
+  "page": 58
+ },
+ {
+  "id": "w10-16",
+  "w": 10,
+  "topic": "One-hot encoding",
+  "type": "mc",
+  "pts": 3,
+  "q": "¿Qué es una variable dummy en one-hot encoding?",
+  "options": [
+   "Una columna binaria que vale 1 si la observación pertenece a esa categoría y 0 si no",
+   "Una columna con el número de la categoría en orden alfabético",
+   "Una columna con valores aleatorios",
+   "La columna que se usa como etiqueta"
+  ],
+  "answer": 0,
+  "explain": "One-hot representa cada categoría con una variable binaria (dummy).",
+  "src": "Week 10 · One-hot encoding",
+  "page": 60
+ },
+ {
+  "id": "w10-17",
+  "w": 10,
+  "topic": "One-hot encoding",
+  "type": "mc",
+  "pts": 4,
+  "q": "¿Qué hace drop='first' en OneHotEncoder?",
+  "options": [
+   "Elimina la columna de la primera categoría, que queda representada con puras columnas en 0",
+   "Elimina la primera fila del dataset",
+   "Elimina las categorías repetidas",
+   "Elimina la columna con más ceros"
+  ],
+  "answer": 0,
+  "explain": "Con k categorías quedan k − 1 columnas, y se evita la trampa de las variables dummy (multicolinealidad).",
+  "src": "Week 10 · One-hot encoding - example",
+  "page": 62
+ },
+ {
+  "id": "w10-18",
+  "w": 10,
+  "topic": "One-hot encoding",
+  "type": "input",
+  "pts": 4,
+  "q": "Una variable tiene 5 categorías. ¿Cuántas columnas crea OneHotEncoder con drop='first'?",
+  "answer": [
+   "4"
+  ],
+  "numeric": true,
+  "placeholder": "Escribe un número",
+  "explain": "k − 1 = 5 − 1 = 4.",
+  "src": "Week 10 · One-hot encoding - example",
+  "page": 62
+ },
+ {
+  "id": "w10-19",
+  "w": 10,
+  "topic": "Técnicas de codificación",
+  "type": "match",
+  "pts": 5,
+  "q": "Relaciona cada técnica con su resultado.",
+  "pairs": [
+   [
+    "Ordinal encoding",
+    "Un número por categoría en el orden que se define"
+   ],
+   [
+    "Label encoding",
+    "Un número por categoría en orden alfabético"
+   ],
+   [
+    "Binary encoding",
+    "Pocas columnas con los dígitos binarios del número de categoría"
+   ],
+   [
+    "One-hot encoding",
+    "Una columna de 0 y 1 por categoría"
+   ]
+  ],
+  "explain": "Ordinal respeta un orden definido; label usa el alfabético; binario usa log₂ n columnas; one-hot, una por categoría.",
+  "src": "Week 10 · Categorical Data Encoding Techniques",
+  "page": 47
+ },
+ {
+  "id": "w10-20",
+  "w": 10,
+  "topic": "Elegir técnica",
+  "type": "mc",
+  "pts": 4,
+  "q": "Una variable de entrada es la ciudad (Quito, Guayaquil, Cuenca), sin orden. ¿Qué técnica conviene para una regresión?",
+  "options": [
+   "One-hot encoding",
+   "Ordinal encoding",
+   "Label encoding",
+   "Ninguna, se usa el texto directamente"
+  ],
+  "answer": 0,
+  "explain": "Es nominal y con pocas categorías. Label u ordinal crearían un orden falso entre ciudades.",
+  "src": "Week 10 · Label Encoding",
+  "page": 57
+ },
+ {
+  "id": "w11-01",
+  "w": 11,
+  "topic": "Ajuste del modelo",
+  "type": "match",
+  "pts": 4,
+  "q": "Relaciona cada problema con su descripción.",
+  "pairs": [
+   [
+    "Sobreajuste (overfitting)",
+    "Predice bien los datos de entrenamiento pero no los casos nuevos"
+   ],
+   [
+    "Subajuste (underfitting)",
+    "No aprende de los datos de entrenamiento ni predice casos nuevos"
+   ]
+  ],
+  "explain": "El modelo con buen ajuste generaliza bien a datos nuevos.",
+  "extra": [
+   "Predice bien en entrenamiento y en prueba"
+  ],
+  "src": "Week 11 · Analyzing model fit",
+  "page": 67
+ },
+ {
+  "id": "w11-02",
+  "w": 11,
+  "topic": "Diagnóstico",
+  "type": "mc",
+  "pts": 4,
+  "q": "Error de entrenamiento 2 %, error de prueba 24 %. ¿Qué problema tiene el modelo?",
+  "options": [
+   "Sobreajuste",
+   "Subajuste",
+   "Buen ajuste",
+   "Multicolinealidad"
+  ],
+  "answer": 0,
+  "explain": "La brecha grande entre entrenamiento y prueba indica sobreajuste (varianza alta).",
+  "src": "Week 11 · Analyzing model fit",
+  "page": 67
+ },
+ {
+  "id": "w11-03",
+  "w": 11,
+  "topic": "Diagnóstico",
+  "type": "mc",
+  "pts": 4,
+  "q": "Error de entrenamiento 31 %, error de prueba 33 %. ¿Qué problema tiene el modelo?",
+  "options": [
+   "Subajuste",
+   "Sobreajuste",
+   "Buen ajuste",
+   "Heterocedasticidad"
+  ],
+  "answer": 0,
+  "explain": "Error alto en ambos y sin brecha: el modelo es demasiado simple (sesgo alto).",
+  "src": "Week 11 · Analyzing model fit",
+  "page": 67
+ },
+ {
+  "id": "w11-04",
+  "w": 11,
+  "topic": "Regularización",
+  "type": "mc",
+  "pts": 3,
+  "q": "¿Para qué se usa la regularización?",
+  "options": [
+   "Para prevenir el sobreajuste, agregando una penalización a la función de pérdida",
+   "Para aumentar el número de variables",
+   "Para codificar variables categóricas",
+   "Para dividir el dataset en entrenamiento y prueba"
+  ],
+  "answer": 0,
+  "explain": "«A technique employed to prevent overfitting… adding a penalty term to the loss function».",
+  "src": "Week 11 · Regularization",
+  "page": 69
+ },
+ {
+  "id": "w11-05",
+  "w": 11,
+  "topic": "L1 y L2",
+  "type": "match",
+  "pts": 4,
+  "q": "Relaciona cada regularización con su penalización.",
+  "pairs": [
+   [
+    "L1 (Lasso)",
+    "λ · suma de los valores absolutos de los pesos"
+   ],
+   [
+    "L2 (Ridge)",
+    "λ · suma de los pesos al cuadrado"
+   ]
+  ],
+  "explain": "λ controla qué tan fuerte es el castigo.",
+  "src": "Week 11 · Regularization",
+  "page": 70
+ },
+ {
+  "id": "w11-06",
+  "w": 11,
+  "topic": "L2",
+  "type": "input",
+  "pts": 5,
+  "q": "Pesos w = [2, −1] y λ = 0.5. ¿Cuánto vale la penalización L2 (λ · Σw²)?",
+  "answer": [
+   "2.5"
+  ],
+  "numeric": true,
+  "placeholder": "Escribe un número",
+  "explain": "0.5 · (2² + (−1)²) = 0.5 · 5 = 2.5.",
+  "src": "Week 11 · Regularization",
+  "page": 70
+ },
+ {
+  "id": "w11-07",
+  "w": 11,
+  "topic": "L1",
+  "type": "tf",
+  "pts": 3,
+  "q": "La regularización L1 (Lasso) puede dejar algunos pesos exactamente en cero.",
+  "answer": true,
+  "explain": "Verdadero: por eso L1 sirve también para eliminar variables. L2 los hace pequeños sin anularlos.",
+  "src": "Week 11 · Regularization",
+  "page": 70
+ },
+ {
+  "id": "w11-08",
+  "w": 11,
+  "topic": "Error irreducible",
+  "type": "mc",
+  "pts": 3,
+  "q": "¿Qué es el error irreducible?",
+  "options": [
+   "El error que no se puede reducir con ningún algoritmo, por ejemplo por variables desconocidas",
+   "El error que desaparece con más épocas",
+   "El error causado por usar pocos datos de prueba",
+   "El error que se elimina con regularización"
+  ],
+  "answer": 0,
+  "explain": "Puede deberse a variables desconocidas que influyen en la variable dependiente.",
+  "src": "Week 11 · Types of errors in machine learning",
+  "page": 72
+ },
+ {
+  "id": "w11-09",
+  "w": 11,
+  "topic": "Error reducible",
+  "type": "multi",
+  "pts": 3,
+  "q": "¿Cuáles son los componentes del error reducible?",
+  "options": [
+   "Sesgo (bias)",
+   "Varianza",
+   "Error irreducible",
+   "Ruido de los datos"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "explain": "Los errores se dividen en reducibles (sesgo y varianza) e irreducibles.",
+  "src": "Week 11 · Types of errors in machine learning",
+  "page": 73
+ },
+ {
+  "id": "w11-10",
+  "w": 11,
+  "topic": "Sesgo y varianza",
+  "type": "match",
+  "pts": 4,
+  "q": "Relaciona cada tipo de error con el problema al que tiende.",
+  "pairs": [
+   [
+    "Sesgo alto",
+    "Subajuste"
+   ],
+   [
+    "Varianza alta",
+    "Sobreajuste"
+   ]
+  ],
+  "explain": "El sesgo alto no captura la tendencia de los datos; la varianza alta aprende el ruido.",
+  "src": "Week 11 · Variance",
+  "page": 75
+ },
+ {
+  "id": "w11-11",
+  "w": 11,
+  "topic": "Diana",
+  "type": "mc",
+  "pts": 4,
+  "q": "En la diana del sesgo y la varianza, las predicciones están muy dispersas pero alrededor del centro. ¿Qué caso es?",
+  "options": [
+   "Sesgo bajo y varianza alta",
+   "Sesgo alto y varianza baja",
+   "Sesgo bajo y varianza baja",
+   "Sesgo alto y varianza alta"
+  ],
+  "answer": 0,
+  "explain": "Dispersas = varianza alta; centradas = sesgo bajo. Es el caso del sobreajuste.",
+  "src": "Week 11 · ",
+  "page": 76
+ },
+ {
+  "id": "w11-12",
+  "w": 11,
+  "topic": "Remedios",
+  "type": "multi",
+  "pts": 4,
+  "q": "¿Qué ayuda a corregir el sobreajuste?",
+  "options": [
+   "Regularizar el modelo",
+   "Conseguir más datos",
+   "Usar un modelo más complejo",
+   "Agregar más variables sin razón"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "explain": "Para el sobreajuste: regularización o más datos. Un modelo más complejo es el remedio del subajuste.",
+  "src": "Week 11 · ",
+  "page": 77
+ },
+ {
+  "id": "w11-13",
+  "w": 11,
+  "topic": "Clasificación",
+  "type": "mc",
+  "pts": 3,
+  "q": "¿Qué es clasificar en machine learning?",
+  "options": [
+   "Predecir la categoría o clase de una observación a partir del dataset de entrenamiento",
+   "Predecir un valor numérico continuo",
+   "Agrupar datos sin etiquetas",
+   "Reducir el número de variables"
+  ],
+  "answer": 0,
+  "explain": "Las clases son etiquetas, por ejemplo sí o no, perro o gato.",
+  "src": "Week 11 · Classification",
+  "page": 79
+ },
+ {
+  "id": "w11-14",
+  "w": 11,
+  "topic": "Tipos de clasificación",
+  "type": "match",
+  "pts": 4,
+  "q": "Relaciona cada tipo de clasificación con su definición.",
+  "pairs": [
+   [
+    "Binaria",
+    "Dos etiquetas de clase"
+   ],
+   [
+    "Multiclase",
+    "Más de dos etiquetas, se elige una"
+   ],
+   [
+    "Multietiqueta",
+    "Varias etiquetas a la vez"
+   ]
+  ],
+  "explain": "La multietiqueta predice varias etiquetas simultáneamente.",
+  "src": "Week 11 · Types of classification tasks",
+  "page": 81
+ },
+ {
+  "id": "w11-15",
+  "w": 11,
+  "topic": "Tipos de clasificación",
+  "type": "mc",
+  "pts": 3,
+  "q": "Un filtro decide si un correo es spam o no. ¿Qué tipo de clasificación es?",
+  "options": [
+   "Binaria",
+   "Multiclase",
+   "Multietiqueta",
+   "Regresión"
+  ],
+  "answer": 0,
+  "explain": "Solo hay dos clases: spam y no spam.",
+  "src": "Week 11 · Binary classification",
+  "page": 82
+ },
+ {
+  "id": "w11-16",
+  "w": 11,
+  "topic": "Tipos de clasificación",
+  "type": "mc",
+  "pts": 3,
+  "q": "Un modelo reconoce qué dígito (0 a 9) está escrito en una imagen. ¿Qué tipo de clasificación es?",
+  "options": [
+   "Multiclase",
+   "Binaria",
+   "Multietiqueta",
+   "Clustering"
+  ],
+  "answer": 0,
+  "explain": "Diez clases y se elige una sola.",
+  "src": "Week 11 · Multiclass classification",
+  "page": 83
+ },
+ {
+  "id": "w11-17",
+  "w": 11,
+  "topic": "Tipos de clasificación",
+  "type": "mc",
+  "pts": 3,
+  "q": "De una foto se obtienen las etiquetas carro, árbol y edificio a la vez. ¿Qué tipo de clasificación es?",
+  "options": [
+   "Multietiqueta",
+   "Multiclase",
+   "Binaria",
+   "Regresión"
+  ],
+  "answer": 0,
+  "explain": "Se predicen varias etiquetas simultáneamente.",
+  "src": "Week 11 · Multilabel classification",
+  "page": 84
+ },
+ {
+  "id": "w11-18",
+  "w": 11,
+  "topic": "Probabilidades",
+  "type": "tf",
+  "pts": 4,
+  "q": "En clasificación multietiqueta, las probabilidades de todas las etiquetas deben sumar 1.",
+  "answer": false,
+  "explain": "Falso: cada etiqueta se evalúa por separado (perro 0.8 y planta 0.7). En multiclase sí suman 1.",
+  "src": "Week 11 · Types of classification tasks",
+  "page": 85
+ },
+ {
+  "id": "w11-19",
+  "w": 11,
+  "topic": "Ejemplos de clasificación",
+  "type": "multi",
+  "pts": 3,
+  "q": "¿Cuáles aparecen como ejemplos de tareas de clasificación?",
+  "options": [
+   "Detección de fraude con tarjetas de crédito",
+   "Filtro de spam",
+   "Reconocimiento de voz",
+   "Predecir el precio de una casa"
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ],
+  "explain": "Predecir un precio es regresión: la salida es un número.",
+  "src": "Week 11 · Classification - examples",
+  "page": 80
+ },
+ {
+  "id": "w11-20",
+  "w": 11,
+  "topic": "Objetivo",
+  "type": "mc",
+  "pts": 3,
+  "q": "¿Qué combinación buscamos en un buen modelo?",
+  "options": [
+   "Sesgo bajo y varianza baja",
+   "Sesgo alto y varianza baja",
+   "Sesgo bajo y varianza alta",
+   "Sesgo alto y varianza alta"
+  ],
+  "answer": 0,
+  "explain": "Todas las predicciones juntas y en el centro de la diana.",
+  "src": "Week 11 · ",
+  "page": 76
+ },
+ {
+  "id": "w12-01",
+  "w": 12,
+  "topic": "Desbalance",
+  "type": "mc",
+  "pts": 3,
+  "q": "¿Qué es la clasificación desbalanceada?",
+  "options": [
+   "Cuando los datos no están repartidos por igual entre las clases",
+   "Cuando el modelo tiene más capas de las necesarias",
+   "Cuando hay más variables que filas",
+   "Cuando el umbral es distinto de 0.5"
+  ],
+  "answer": 0,
+  "explain": "Se trata con técnicas de muestreo, como el submuestreo aleatorio o SMOTE.",
+  "src": "Week 12 · Imbalanced classification",
+  "page": 90
+ },
+ {
+  "id": "w12-02",
+  "w": 12,
+  "topic": "Matriz de confusión",
+  "type": "match",
+  "pts": 4,
+  "q": "Relaciona cada resultado con su definición.",
+  "pairs": [
+   [
+    "Verdadero positivo",
+    "Real 1, predicho 1"
+   ],
+   [
+    "Verdadero negativo",
+    "Real 0, predicho 0"
+   ],
+   [
+    "Falso positivo",
+    "Real 0, predicho 1"
+   ],
+   [
+    "Falso negativo",
+    "Real 1, predicho 0"
+   ]
+  ],
+  "explain": "Verdadero/falso dice si acertó; positivo/negativo es lo que predijo.",
+  "src": "Week 12 · False positives - False negatives",
+  "page": 96
+ },
+ {
+  "id": "w12-03",
+  "w": 12,
+  "topic": "Matriz de confusión",
+  "type": "mc",
+  "pts": 3,
+  "q": "Un detector de gatos ve un plato de comida y dice «gato». ¿Qué resultado es?",
+  "options": [
+   "Falso positivo",
+   "Falso negativo",
+   "Verdadero positivo",
+   "Verdadero negativo"
+  ],
+  "answer": 0,
+  "explain": "No hay gato (real 0) y predijo gato (1).",
+  "src": "Week 12 · True positive - true negative - false positive - false negative",
+  "page": 97
+ },
+ {
+  "id": "w12-04",
+  "w": 12,
+  "topic": "Precisión y recall",
+  "type": "mc",
+  "pts": 4,
+  "q": "¿Qué mide el recall?",
+  "options": [
+   "Qué porcentaje de los positivos reales identificó el modelo",
+   "Qué porcentaje de los positivos predichos son correctos",
+   "El total de aciertos entre el total de datos",
+   "El área bajo la curva ROC"
+  ],
+  "answer": 0,
+  "explain": "Recall = TP / (TP + FN).",
+  "src": "Week 12 · Precision - recall",
+  "page": 98
+ },
+ {
+  "id": "w12-05",
+  "w": 12,
+  "topic": "Precisión",
+  "type": "input",
+  "pts": 5,
+  "q": "TP = 6, FP = 2, FN = 4. ¿Cuánto vale la precisión? (en decimal)",
+  "answer": [
+   "0.75"
+  ],
+  "numeric": true,
+  "placeholder": "Escribe un número",
+  "explain": "Precisión = TP / (TP + FP) = 6 / 8 = 0.75.",
+  "src": "Week 12 · Confusion matrix",
+  "page": 100
+ },
+ {
+  "id": "w12-06",
+  "w": 12,
+  "topic": "Recall",
+  "type": "input",
+  "pts": 5,
+  "q": "TP = 6, FP = 2, FN = 4. ¿Cuánto vale el recall? (en decimal)",
+  "answer": [
+   "0.6"
+  ],
+  "numeric": true,
+  "placeholder": "Escribe un número",
+  "explain": "Recall = TP / (TP + FN) = 6 / 10 = 0.6.",
+  "src": "Week 12 · Confusion matrix",
+  "page": 100
+ },
+ {
+  "id": "w12-07",
+  "w": 12,
+  "topic": "F1-score",
+  "type": "mc",
+  "pts": 4,
+  "q": "Precisión = 0.5 y recall = 1. ¿Cuánto vale el F1-score?",
+  "options": [
+   "0.67",
+   "0.75",
+   "0.5",
+   "1"
+  ],
+  "answer": 0,
+  "explain": "F1 = 2 · 0.5 · 1 / (0.5 + 1) = 1 / 1.5 ≈ 0.67.",
+  "src": "Week 12 · F1-score",
+  "page": 99
+ },
+ {
+  "id": "w12-08",
+  "w": 12,
+  "topic": "Jaccard",
+  "type": "tf",
+  "pts": 3,
+  "q": "El índice de Jaccard vale 1 cuando los conjuntos de etiquetas reales y predichas coinciden por completo.",
+  "answer": true,
+  "explain": "Verdadero: es el tamaño de la intersección entre el de la unión.",
+  "src": "Week 12 · Jaccard index",
+  "page": 101
+ },
+ {
+  "id": "w12-09",
+  "w": 12,
+  "topic": "Umbral",
+  "type": "mc",
+  "pts": 3,
+  "q": "¿Qué valor de umbral de clasificación se usa por defecto?",
+  "options": [
+   "0.5",
+   "0",
+   "1",
+   "0.7"
+  ],
+  "answer": 0,
+  "explain": "Las probabilidades por encima de 0.5 van a una clase y las de abajo a la otra.",
+  "src": "Week 12 · Classification threshold",
+  "page": 105
+ },
+ {
+  "id": "w12-10",
+  "w": 12,
+  "topic": "Umbral",
+  "type": "mc",
+  "pts": 4,
+  "q": "En un diagnóstico médico, no detectar una enfermedad es lo más grave. ¿Qué umbral conviene?",
+  "options": [
+   "Uno más bajo, para reducir los falsos negativos",
+   "Uno más alto, para reducir los falsos positivos",
+   "Siempre 0.5",
+   "Uno de 1, para no marcar a nadie"
+  ],
+  "answer": 0,
+  "explain": "Un umbral bajo detecta más enfermos, aunque haya más falsas alarmas.",
+  "src": "Week 12 · Choosing the right threshold",
+  "page": 106
+ },
+ {
+  "id": "w12-11",
+  "w": 12,
+  "topic": "AUC",
+  "type": "mc",
+  "pts": 3,
+  "q": "¿Qué indica un AUC de 0.5?",
+  "options": [
+   "Un modelo que no es mejor que una decisión al azar",
+   "Un modelo perfecto",
+   "Un modelo que acierta la mitad de los positivos",
+   "Un umbral de 0.5"
+  ],
+  "answer": 0,
+  "explain": "El modelo aleatorio sigue la diagonal de la curva ROC.",
+  "src": "Week 12 · The AUC curve",
+  "page": 111
+ },
+ {
+  "id": "w12-12",
+  "w": 12,
+  "topic": "Curva ROC",
+  "type": "multi",
+  "pts": 4,
+  "q": "¿Qué es cierto sobre la curva ROC?",
+  "options": [
+   "Grafica la tasa de verdaderos positivos contra la de falsos positivos",
+   "Cada punto corresponde a un umbral",
+   "Un modelo perfecto pasa por el punto (0, 1)",
+   "Grafica la precisión contra el recall"
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ],
+  "explain": "El modelo perfecto tiene TPR = 1 y FPR = 0: una L invertida.",
+  "src": "Week 12 · The ROC curve",
+  "page": 109
+ },
+ {
+  "id": "w12-13",
+  "w": 12,
+  "topic": "Escalado",
+  "type": "match",
+  "pts": 4,
+  "q": "Relaciona cada técnica de escalado con su resultado.",
+  "pairs": [
+   [
+    "Estandarización (z-score)",
+    "Media 0 y varianza 1"
+   ],
+   [
+    "Min-max",
+    "Valores en un rango, como [0, 1]"
+   ],
+   [
+    "Escalado logarítmico",
+    "Reduce un rango muy amplio a uno más pequeño"
+   ]
+  ],
+  "explain": "StandardScaler, MinMaxScaler y FunctionTransformer con np.log1p.",
+  "src": "Week 12 · Feature scaling techniques",
+  "page": 116
+ },
+ {
+  "id": "w12-14",
+  "w": 12,
+  "topic": "Min-max",
+  "type": "input",
+  "pts": 5,
+  "q": "Mínimo 20, máximo 70. Con min-max entre 0 y 1, ¿en qué valor queda 45?",
+  "answer": [
+   "0.5"
+  ],
+  "numeric": true,
+  "placeholder": "Escribe un número",
+  "explain": "(45 − 20) / (70 − 20) = 25 / 50 = 0.5.",
+  "src": "Week 12 · Min-max normalization",
+  "page": 121
+ },
+ {
+  "id": "w12-15",
+  "w": 12,
+  "topic": "Estandarización",
+  "type": "input",
+  "pts": 5,
+  "q": "Media 50 y desviación estándar 10. ¿Qué z-score tiene el valor 65?",
+  "answer": [
+   "1.5"
+  ],
+  "numeric": true,
+  "placeholder": "Escribe un número",
+  "explain": "z = (65 − 50) / 10 = 1.5.",
+  "src": "Week 12 · Standardization",
+  "page": 117
+ },
+ {
+  "id": "w12-16",
+  "w": 12,
+  "topic": "Escalado logarítmico",
+  "type": "mc",
+  "pts": 3,
+  "q": "¿Por qué se usa np.log1p en vez de np.log en el escalado logarítmico?",
+  "options": [
+   "Porque calcula log(1 + x) y funciona aunque x valga 0",
+   "Porque es más rápido",
+   "Porque devuelve valores entre 0 y 1",
+   "Porque elimina los negativos"
+  ],
+  "answer": 0,
+  "explain": "El logaritmo de 0 no existe; log(1 + 0) = 0.",
+  "src": "Week 12 · Log scaling normalization - example",
+  "page": 125
+ },
+ {
+  "id": "w12-17",
+  "w": 12,
+  "topic": "Hold-out",
+  "type": "mc",
+  "pts": 3,
+  "q": "¿Qué división se usa normalmente en el método hold-out?",
+  "options": [
+   "80 % entrenamiento y 20 % prueba",
+   "50 % y 50 %",
+   "20 % entrenamiento y 80 % prueba",
+   "99 % y 1 %"
+  ],
+  "answer": 0,
+  "explain": "Otra opción común es 70 % y 30 %.",
+  "src": "Week 12 · Hold-out method",
+  "page": 129
+ },
+ {
+  "id": "w12-18",
+  "w": 12,
+  "topic": "K-fold",
+  "type": "input",
+  "pts": 4,
+  "q": "Con 50 datos y k = 10, ¿cuántos datos se usan para prueba en cada iteración?",
+  "answer": [
+   "5"
+  ],
+  "numeric": true,
+  "placeholder": "Escribe un número",
+  "explain": "50 / 10 = 5 por bloque; los otros 45 son de entrenamiento.",
+  "src": "Week 12 · K-fold cross validation - ejemplo",
+  "page": 133
+ },
+ {
+  "id": "w12-19",
+  "w": 12,
+  "topic": "K-fold estratificada",
+  "type": "mc",
+  "pts": 4,
+  "q": "¿Cuándo conviene la validación cruzada k-fold estratificada?",
+  "options": [
+   "Cuando las clases no están balanceadas",
+   "Cuando hay muy pocas variables",
+   "Cuando el dataset no tiene etiquetas",
+   "Cuando k = 1"
+  ],
+  "answer": 0,
+  "explain": "Cada bloque mantiene la proporción de clases del dataset.",
+  "src": "Week 12 · Stratified k-fold cross validation",
+  "page": 135
+ },
+ {
+  "id": "w12-20",
+  "w": 12,
+  "topic": "LOOCV",
+  "type": "mc",
+  "pts": 3,
+  "q": "En la validación leave-one-out (LOOCV), ¿cuántas muestras se usan para validar en cada modelo?",
+  "options": [
+   "Una",
+   "La mitad del dataset",
+   "El 20 %",
+   "Ninguna"
+  ],
+  "answer": 0,
+  "explain": "Se entrenan tantos modelos como datos hay.",
+  "src": "Week 12 · Leave-one-out cross-validation (LOOCV)",
+  "page": 136
+ },
+ {
+  "id": "w13-01",
+  "w": 13,
+  "topic": "Árboles de decisión",
+  "type": "mc",
+  "pts": 3,
+  "q": "¿Para qué tareas sirve el algoritmo de árbol de decisión?",
+  "options": [
+   "Regresión y clasificación",
+   "Solo clasificación",
+   "Solo regresión",
+   "Solo clustering"
+  ],
+  "answer": 0,
+  "explain": "«An algorithm applicable to both regression and classification».",
+  "src": "Week 13 · Decision trees",
+  "page": 141
+ },
+ {
+  "id": "w13-02",
+  "w": 13,
+  "topic": "Partes del árbol",
+  "type": "match",
+  "pts": 4,
+  "q": "Relaciona cada parte del árbol con su función.",
+  "pairs": [
+   [
+    "Nodo raíz",
+    "La primera pregunta, con todos los datos"
+   ],
+   [
+    "Nodo de decisión",
+    "Una pregunta intermedia que divide los datos"
+   ],
+   [
+    "Hoja",
+    "Da la predicción final"
+   ]
+  ],
+  "explain": "La profundidad máxima es cuántos niveles tiene el árbol.",
+  "src": "Week 13 · Decision trees",
+  "page": 142
+ },
+ {
+  "id": "w13-03",
+  "w": 13,
+  "topic": "Algoritmo",
+  "type": "order",
+  "pts": 4,
+  "q": "Ordena los pasos para construir un árbol de decisión.",
+  "items": [
+   "Seleccionar el mejor atributo para dividir",
+   "Convertir el atributo en un nodo de decisión y dividir el dataset",
+   "Repetir el proceso de forma recursiva en cada subconjunto"
+  ],
+  "explain": "El árbol se construye considerando cada atributo del dataset.",
+  "src": "Week 13 · Decision tree - algorithm",
+  "page": 143
+ },
+ {
+  "id": "w13-04",
+  "w": 13,
+  "topic": "Dataset Iris",
+  "type": "input",
+  "pts": 3,
+  "q": "¿Cuántas muestras tiene el dataset Iris?",
+  "answer": [
+   "150"
+  ],
+  "numeric": true,
+  "placeholder": "Escribe un número",
+  "explain": "150 flores de 3 especies, con 4 medidas cada una.",
+  "src": "Week 13 · Iris dataset",
+  "page": 145
+ },
+ {
+  "id": "w13-05",
+  "w": 13,
+  "topic": "Dataset Iris",
+  "type": "multi",
+  "pts": 3,
+  "q": "¿Cuáles son características (features) del dataset Iris?",
+  "options": [
+   "Largo del sépalo",
+   "Ancho del pétalo",
+   "Largo del pétalo",
+   "Especie",
+   "Color de la flor"
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ],
+  "explain": "Las 4 características son largo y ancho del sépalo y del pétalo. La especie es la etiqueta.",
+  "src": "Week 13 · Iris dataset",
+  "page": 145
+ },
+ {
+  "id": "w13-06",
+  "w": 13,
+  "topic": "Hiperparámetros del árbol",
+  "type": "mc",
+  "pts": 4,
+  "q": "¿Qué significa max_depth=2 en DecisionTreeClassifier?",
+  "options": [
+   "Que el árbol tendrá como máximo dos niveles de preguntas",
+   "Que el árbol usará solo dos características",
+   "Que habrá dos hojas",
+   "Que se entrena dos veces"
+  ],
+  "answer": 0,
+  "explain": "max_depth es un hiperparámetro que limita la profundidad.",
+  "src": "Week 13 · Building a decision tree model (6/12)",
+  "page": 151
+ },
+ {
+  "id": "w13-07",
+  "w": 13,
+  "topic": "predict_proba",
+  "type": "mc",
+  "pts": 4,
+  "q": "¿Qué devuelve predict_proba en un árbol de decisión?",
+  "options": [
+   "La probabilidad de cada clase, según la proporción de clases en la hoja",
+   "Solo la clase predicha",
+   "La profundidad de cada hoja",
+   "El coeficiente de Gini del árbol"
+  ],
+  "answer": 0,
+  "explain": "predict devuelve la clase; predict_proba, las probabilidades.",
+  "src": "Week 13 · Building a decision tree model (7/12)",
+  "page": 152
+ },
+ {
+  "id": "w13-08",
+  "w": 13,
+  "topic": "Leer el árbol",
+  "type": "mc",
+  "pts": 4,
+  "q": "En el árbol de Iris, una flor tiene un pétalo de 1.2 cm de ancho. ¿Qué especie predice?",
+  "options": [
+   "Versicolor",
+   "Setosa",
+   "Virginica",
+   "No se puede saber"
+  ],
+  "answer": 0,
+  "explain": "1.2 ≤ 0.8: no → 1.2 ≤ 1.75: sí → versicolor.",
+  "src": "Week 13 · Decision tree - visualization",
+  "page": 155
+ },
+ {
+  "id": "w13-09",
+  "w": 13,
+  "topic": "Gini",
+  "type": "input",
+  "pts": 5,
+  "q": "Un nodo tiene [5, 5] elementos de dos clases. ¿Cuánto vale su Gini? (1 − Σ pᵢ²)",
+  "answer": [
+   "0.5"
+  ],
+  "numeric": true,
+  "placeholder": "Escribe un número",
+  "explain": "1 − (0.5² + 0.5²) = 0.5: repartidos por igual.",
+  "src": "Week 13 · Gini coefficient",
+  "page": 158
+ },
+ {
+  "id": "w13-10",
+  "w": 13,
+  "topic": "Gini",
+  "type": "tf",
+  "pts": 3,
+  "q": "Un Gini de 0 indica que todos los elementos del nodo pertenecen a una sola clase.",
+  "answer": true,
+  "explain": "Verdadero: el nodo es puro.",
+  "src": "Week 13 · Gini coefficient",
+  "page": 158
+ },
+ {
+  "id": "w13-11",
+  "w": 13,
+  "topic": "Matriz de confusión",
+  "type": "input",
+  "pts": 4,
+  "q": "La matriz del árbol tiene 11, 13 y 5 aciertos en la diagonal y 1 error. ¿Cuántas flores de prueba hay?",
+  "answer": [
+   "30"
+  ],
+  "numeric": true,
+  "placeholder": "Escribe un número",
+  "explain": "11 + 13 + 5 + 1 = 30 (20 % de 150).",
+  "src": "Week 13 · Confusion matrix",
+  "page": 162
+ },
+ {
+  "id": "w13-12",
+  "w": 13,
+  "topic": "No supervisado",
+  "type": "mc",
+  "pts": 3,
+  "q": "¿Qué es el aprendizaje no supervisado?",
+  "options": [
+   "Machine learning con datos sin etiquetas",
+   "Machine learning sin datos de prueba",
+   "Un modelo que no necesita entrenamiento",
+   "Clasificación con pocas clases"
+  ],
+  "answer": 0,
+  "explain": "Explora los datos para detectar patrones y agruparlos.",
+  "src": "Week 13 · Unsupervised learning",
+  "page": 167
+ },
+ {
+  "id": "w13-13",
+  "w": 13,
+  "topic": "Técnicas no supervisadas",
+  "type": "match",
+  "pts": 4,
+  "q": "Relaciona cada técnica con su objetivo.",
+  "pairs": [
+   [
+    "Clustering",
+    "Agrupar datos que comparten características"
+   ],
+   [
+    "Reglas de asociación",
+    "Buscar relaciones entre variables"
+   ],
+   [
+    "Reducción de dimensionalidad",
+    "Reducir el número de características"
+   ]
+  ],
+  "explain": "Por ejemplo, quien compra pan suele comprar leche (asociación).",
+  "src": "Week 13 · Some unsupervised learning techniques",
+  "page": 168
+ },
+ {
+  "id": "w13-14",
+  "w": 13,
+  "topic": "Clasificación vs clustering",
+  "type": "mc",
+  "pts": 4,
+  "q": "Una tienda quiere agrupar a sus clientes por lo que compran, sin categorías previas. ¿Qué técnica usa?",
+  "options": [
+   "Clustering",
+   "Clasificación",
+   "Regresión",
+   "Regresión logística"
+  ],
+  "answer": 0,
+  "explain": "No hay etiquetas: es aprendizaje no supervisado.",
+  "src": "Week 13 · Classification vs. Clustering",
+  "page": 174
+ },
+ {
+  "id": "w13-15",
+  "w": 13,
+  "topic": "Tipos de clustering",
+  "type": "match",
+  "pts": 4,
+  "q": "Relaciona cada tipo de algoritmo de clustering con su característica.",
+  "pairs": [
+   [
+    "Basado en particiones",
+    "Crea clusters circulares"
+   ],
+   [
+    "Jerárquico",
+    "Agrupa en forma de árbol (dendrograma)"
+   ],
+   [
+    "Basado en densidad",
+    "Clusters de formas arbitrarias; adecuado con ruido"
+   ]
+  ],
+  "explain": "K-means es de particiones; DBSCAN, de densidad.",
+  "src": "Week 13 · Types of clustering algorithms",
+  "page": 178
+ },
+ {
+  "id": "w13-16",
+  "w": 13,
+  "topic": "K-means",
+  "type": "mc",
+  "pts": 4,
+  "q": "¿Cómo se decide a qué cluster pertenece un punto en K-means?",
+  "options": [
+   "Por el centroide (media) más cercano",
+   "Por el orden en que aparece en el dataset",
+   "Por su etiqueta de clase",
+   "Al azar"
+  ],
+  "answer": 0,
+  "explain": "El objetivo es minimizar la varianza dentro de cada cluster.",
+  "src": "Week 13 · K-means",
+  "page": 182
+ },
+ {
+  "id": "w13-17",
+  "w": 13,
+  "topic": "K-means a mano",
+  "type": "input",
+  "pts": 5,
+  "q": "Un cluster tiene los puntos 2, 4 y 9. ¿Dónde queda su nuevo centroide?",
+  "answer": [
+   "5"
+  ],
+  "numeric": true,
+  "placeholder": "Escribe un número",
+  "explain": "El promedio: (2 + 4 + 9) / 3 = 5.",
+  "src": "Week 13 · K-means",
+  "page": 184
+ },
+ {
+  "id": "w13-18",
+  "w": 13,
+  "topic": "Distancia de Manhattan",
+  "type": "input",
+  "pts": 4,
+  "q": "¿Cuál es la distancia de Manhattan entre (1, 2) y (4, 6)?",
+  "answer": [
+   "7"
+  ],
+  "numeric": true,
+  "placeholder": "Escribe un número",
+  "explain": "|4 − 1| + |6 − 2| = 3 + 4 = 7. La euclidiana sería 5.",
+  "src": "Week 13 · K-means and the distance",
+  "page": 186
+ },
+ {
+  "id": "w13-19",
+  "w": 13,
+  "topic": "Parámetros e hiperparámetros",
+  "type": "match",
+  "pts": 4,
+  "q": "Clasifica cada valor.",
+  "pairs": [
+   [
+    "coef_ de una regresión",
+    "Parámetro"
+   ],
+   [
+    "max_depth de un árbol",
+    "Hiperparámetro"
+   ],
+   [
+    "n_clusters de K-means",
+    "Hiperparámetro"
+   ],
+   [
+    "Posición de los centroides",
+    "Parámetro"
+   ]
+  ],
+  "explain": "Los parámetros se aprenden al entrenar; los hiperparámetros se eligen antes.",
+  "src": "Week 13 · Parameters vs. Hyperparameters",
+  "page": 190
+ },
+ {
+  "id": "w13-20",
+  "w": 13,
+  "topic": "Método del codo",
+  "type": "mc",
+  "pts": 4,
+  "q": "En el método del codo, ¿qué se grafica?",
+  "options": [
+   "La inercia según el número de clusters",
+   "La exactitud según la profundidad",
+   "El Gini según el número de hojas",
+   "El recall según el umbral"
+  ],
+  "answer": 0,
+  "explain": "La inercia es la suma de las distancias al cuadrado de cada punto a su centroide. El codo marca el k óptimo.",
+  "src": "Week 13 · Elbow method",
+  "page": 194
+ },
+ {
+  "id": "w14-01",
+  "w": 14,
+  "topic": "K-means",
+  "type": "mc",
+  "pts": 4,
+  "q": "En el ejercicio de K-means, ¿qué se hace después de asignar cada punto al centroide más cercano?",
+  "options": [
+   "Actualizar cada centroide con el promedio de sus puntos",
+   "Eliminar los puntos lejanos",
+   "Cambiar el número de clusters",
+   "Calcular el Gini de cada cluster"
+  ],
+  "answer": 0,
+  "explain": "Luego se repiten los pasos hasta que nada cambie.",
+  "src": "Week 14 · K-means - example - clusters and centroids after 2 iterations",
+  "page": 200
+ },
+ {
+  "id": "w14-02",
+  "w": 14,
+  "topic": "Distancia euclidiana",
+  "type": "input",
+  "pts": 5,
+  "q": "¿Cuál es la distancia euclidiana entre (1, 1) y (4, 5)?",
+  "answer": [
+   "5"
+  ],
+  "numeric": true,
+  "placeholder": "Escribe un número",
+  "explain": "√((4 − 1)² + (5 − 1)²) = √(9 + 16) = √25 = 5.",
+  "src": "Week 14 · K-means - example - clusters and centroids after 2 iterations",
+  "page": 200
+ },
+ {
+  "id": "w14-03",
+  "w": 14,
+  "topic": "Silueta",
+  "type": "match",
+  "pts": 4,
+  "q": "Relaciona cada valor del coeficiente de silueta con su interpretación.",
+  "pairs": [
+   [
+    "Cercano a 1",
+    "Los puntos están bien asignados a su cluster"
+   ],
+   [
+    "Cercano a 0",
+    "Clustering ambiguo: puntos entre varios clusters"
+   ],
+   [
+    "Cercano a −1",
+    "Puntos asignados al cluster equivocado"
+   ]
+  ],
+  "explain": "El silhouette score toma valores entre −1 y 1.",
+  "src": "Week 14 · Silhouette score",
+  "page": 202
+ },
+ {
+  "id": "w14-04",
+  "w": 14,
+  "topic": "Silueta",
+  "type": "input",
+  "pts": 5,
+  "q": "Un punto tiene a = 2 (distancia a su cluster) y b = 8 (al vecino). ¿Cuánto vale su silueta, s = (b − a) / max(a, b)?",
+  "answer": [
+   "0.75"
+  ],
+  "numeric": true,
+  "placeholder": "Escribe un número",
+  "explain": "(8 − 2) / 8 = 0.75.",
+  "src": "Week 14 · Silhouette score",
+  "page": 202
+ },
+ {
+  "id": "w14-05",
+  "w": 14,
+  "topic": "K-means en Python",
+  "type": "mc",
+  "pts": 3,
+  "q": "¿Por qué se usa solo dfIris.iloc[:, 0:4] para entrenar K-means?",
+  "options": [
+   "Porque K-means es no supervisado y no usa la columna de la clase",
+   "Porque la columna class tiene errores",
+   "Porque K-means solo acepta cuatro columnas",
+   "Para reducir el tiempo de entrenamiento"
+  ],
+  "answer": 0,
+  "explain": "Se usan las cuatro medidas sin la etiqueta.",
+  "src": "Week 14 · Select X values",
+  "page": 207
+ },
+ {
+  "id": "w14-06",
+  "w": 14,
+  "topic": "KneeLocator",
+  "type": "mc",
+  "pts": 4,
+  "q": "¿Para qué se usa KneeLocator de la librería kneed?",
+  "options": [
+   "Para encontrar automáticamente el codo de la curva de inercia",
+   "Para calcular la silueta",
+   "Para dibujar los clusters",
+   "Para normalizar los datos"
+  ],
+  "answer": 0,
+  "explain": "kneedle.knee devuelve el número óptimo de clusters: 3 en Iris.",
+  "src": "Week 14 · Compute the number of clusters using KneeLocator",
+  "page": 211
+ },
+ {
+  "id": "w14-07",
+  "w": 14,
+  "topic": "Atributos de KMeans",
+  "type": "mc",
+  "pts": 3,
+  "q": "¿Qué atributo de KMeans contiene las coordenadas de los centroides?",
+  "options": [
+   "cluster_centers_",
+   "labels_",
+   "inertia_",
+   "n_clusters"
+  ],
+  "answer": 0,
+  "explain": "labels_ tiene el cluster de cada punto e inertia_ la inercia.",
+  "src": "Week 14 · Obtain information about the clusters and centroids",
+  "page": 214
+ },
+ {
+  "id": "w14-08",
+  "w": 14,
+  "topic": "Silueta en Python",
+  "type": "mc",
+  "pts": 3,
+  "q": "El silhouette_score del modelo de Iris es 0.55. ¿Cómo se interpreta?",
+  "options": [
+   "Clustering aceptable, con clusters razonablemente separados",
+   "Clustering perfecto",
+   "Puntos en el cluster equivocado",
+   "Que k debe ser 55"
+  ],
+  "answer": 0,
+  "explain": "Está entre 0 y 1, más cerca de 1: aceptable, aunque dos clusters se mezclan un poco.",
+  "src": "Week 14 · Calculate silhouette score",
+  "page": 217
+ },
+ {
+  "id": "w14-09",
+  "w": 14,
+  "topic": "Deep learning",
+  "type": "mc",
+  "pts": 3,
+  "q": "¿Qué es el deep learning?",
+  "options": [
+   "Un subcampo del machine learning que usa redes neuronales artificiales",
+   "Un algoritmo de clustering",
+   "Una técnica de codificación",
+   "Un tipo de regresión lineal"
+  ],
+  "answer": 0,
+  "explain": "IA ⊃ machine learning ⊃ deep learning.",
+  "src": "Week 14 · Deep learning",
+  "page": 219
+ },
+ {
+  "id": "w14-10",
+  "w": 14,
+  "topic": "Visión por computadora",
+  "type": "match",
+  "pts": 5,
+  "q": "Relaciona cada tarea de visión con lo que produce.",
+  "pairs": [
+   [
+    "Clasificación de imágenes",
+    "Una etiqueta para toda la imagen"
+   ],
+   [
+    "Detección de objetos",
+    "Un recuadro por objeto"
+   ],
+   [
+    "Segmentación semántica",
+    "Una clase por píxel"
+   ],
+   [
+    "Segmentación de instancias",
+    "Una máscara por objeto, distinguiendo cada uno"
+   ]
+  ],
+  "explain": "De arriba hacia abajo, cada tarea da más detalle.",
+  "src": "Week 14 · Computer vision tasks",
+  "page": 220
+ },
+ {
+  "id": "w14-11",
+  "w": 14,
+  "topic": "Neurona artificial",
+  "type": "mc",
+  "pts": 3,
+  "q": "¿Con qué otro nombre se conoce a la neurona artificial?",
+  "options": [
+   "Perceptrón",
+   "Centroide",
+   "Kernel",
+   "Dendrograma"
+  ],
+  "answer": 0,
+  "explain": "Una red neuronal simple consiste en una sola neurona artificial.",
+  "src": "Week 14 · Artificial neuron",
+  "page": 225
+ },
+ {
+  "id": "w14-12",
+  "w": 14,
+  "topic": "Capas",
+  "type": "match",
+  "pts": 4,
+  "q": "Relaciona cada capa de una red con su papel.",
+  "pairs": [
+   [
+    "Capa de entrada",
+    "Recibe los datos, por ejemplo una imagen"
+   ],
+   [
+    "Capa oculta",
+    "Recibe las salidas de capas anteriores y alimenta las siguientes"
+   ],
+   [
+    "Capa de salida",
+    "Sus salidas son la salida de la red"
+   ]
+  ],
+  "explain": "Las primeras capas ocultas detectan rasgos simples; las profundas, más complejos.",
+  "src": "Week 14 · ANN Layers",
+  "page": 229
+ },
+ {
+  "id": "w14-13",
+  "w": 14,
+  "topic": "Neurona",
+  "type": "input",
+  "pts": 5,
+  "q": "Entradas [2, 3], pesos [0.5, −1] y sesgo 1. ¿Cuánto vale z = suma ponderada + sesgo?",
+  "answer": [
+   "-1"
+  ],
+  "numeric": true,
+  "placeholder": "Escribe un número",
+  "explain": "2 · 0.5 + 3 · (−1) + 1 = 1 − 3 + 1 = −1.",
+  "src": "Week 14 · Activation function",
+  "page": 232
+ },
+ {
+  "id": "w14-14",
+  "w": 14,
+  "topic": "ReLU",
+  "type": "input",
+  "pts": 4,
+  "q": "¿Qué devuelve ReLU para z = −3?",
+  "answer": [
+   "0"
+  ],
+  "numeric": true,
+  "placeholder": "Escribe un número",
+  "explain": "ReLU(x) = max(0, x) = max(0, −3) = 0.",
+  "src": "Week 14 · Some known activation functions",
+  "page": 233
+ },
+ {
+  "id": "w14-15",
+  "w": 14,
+  "topic": "Activación de salida",
+  "type": "match",
+  "pts": 5,
+  "q": "Relaciona cada tarea con la activación de la capa de salida.",
+  "pairs": [
+   [
+    "Clasificación binaria",
+    "Sigmoide"
+   ],
+   [
+    "Clasificación multiclase",
+    "Softmax"
+   ],
+   [
+    "Clasificación multietiqueta",
+    "Sigmoide en cada salida"
+   ],
+   [
+    "Regresión",
+    "Lineal"
+   ]
+  ],
+  "explain": "En las capas ocultas se usa ReLU.",
+  "src": "Week 14 · How to choose an activation function for layers?",
+  "page": 234
+ },
+ {
+  "id": "w14-16",
+  "w": 14,
+  "topic": "Función de activación",
+  "type": "mc",
+  "pts": 4,
+  "q": "¿Por qué una red neuronal necesita funciones de activación no lineales?",
+  "options": [
+   "Para poder aprender relaciones complejas; sin ellas, la red equivale a una regresión lineal",
+   "Para que entrene más rápido",
+   "Para reducir el número de neuronas",
+   "Para normalizar los píxeles"
+  ],
+  "answer": 0,
+  "explain": "«Introduces non-linearity into the model».",
+  "src": "Week 14 · Activation function",
+  "page": 232
+ },
+ {
+  "id": "w14-17",
+  "w": 14,
+  "topic": "Propagación",
+  "type": "match",
+  "pts": 4,
+  "q": "Relaciona cada proceso con su descripción.",
+  "pairs": [
+   [
+    "Propagación hacia adelante",
+    "Los datos fluyen de la capa de entrada a la de salida"
+   ],
+   [
+    "Backpropagation",
+    "El error fluye de la salida a la entrada y ajusta los pesos con el gradiente"
+   ]
+  ],
+  "explain": "Ambos se usan para minimizar la función de costo.",
+  "src": "Week 14 · Backpropagation vs forward propagation",
+  "page": 237
+ },
+ {
+  "id": "w14-18",
+  "w": 14,
+  "topic": "Descenso del gradiente",
+  "type": "input",
+  "pts": 5,
+  "q": "w = 5, gradiente = 4 y tasa de aprendizaje = 0.5. ¿Cuál es el nuevo w (w − tasa · gradiente)?",
+  "answer": [
+   "3"
+  ],
+  "numeric": true,
+  "placeholder": "Escribe un número",
+  "explain": "5 − 0.5 · 4 = 3.",
+  "src": "Week 14 · Gradient descent",
+  "page": 240
+ },
+ {
+  "id": "w14-19",
+  "w": 14,
+  "topic": "Entropía cruzada",
+  "type": "mc",
+  "pts": 4,
+  "q": "¿Qué función de costo se usa en un problema de clasificación con solo dos categorías?",
+  "options": [
+   "Entropía cruzada binaria",
+   "Entropía cruzada categórica",
+   "RMSE",
+   "MAE"
+  ],
+  "answer": 0,
+  "explain": "La categórica es para varias clases con una sola etiqueta.",
+  "src": "Week 14 · Binary Cross-Entropy",
+  "page": 246
+ },
+ {
+  "id": "w14-20",
+  "w": 14,
+  "topic": "Capas de una CNN",
+  "type": "match",
+  "pts": 4,
+  "q": "Relaciona cada capa de una red convolucional con su función.",
+  "pairs": [
+   [
+    "Convolucional",
+    "Aplica filtros que detectan patrones como bordes"
+   ],
+   [
+    "Pooling",
+    "Reduce el tamaño quedándose, por ejemplo, con el máximo"
+   ],
+   [
+    "Totalmente conectada",
+    "Combina todo y decide la clase"
+   ]
+  ],
+  "explain": "La entrada son píxeles de 0 a 255, normalizados.",
+  "src": "Week 14 · Types of layers in convolutional neural networks",
+  "page": 254
+ }
+]

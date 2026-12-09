@@ -13,6 +13,9 @@
 /media/subs/*
   Content-Type: text/vtt; charset=utf-8
 
+/media/si-p2/subs/*
+  Content-Type: text/vtt; charset=utf-8
+
 /media/videos/w1/index.m3u8
   Content-Type: application/vnd.apple.mpegurl
 
@@ -62,4 +65,22 @@
   Content-Type: application/vnd.apple.mpegurl
 
 /media/is2/videos/final/index.m3u8
+  Content-Type: application/vnd.apple.mpegurl
+
+/media/si-p2/videos/w9/index.m3u8
+  Content-Type: application/vnd.apple.mpegurl
+
+/media/si-p2/videos/w10/index.m3u8
+  Content-Type: application/vnd.apple.mpegurl
+
+/media/si-p2/videos/w11/index.m3u8
+  Content-Type: application/vnd.apple.mpegurl
+
+/media/si-p2/videos/w12/index.m3u8
+  Content-Type: application/vnd.apple.mpegurl
+
+/media/si-p2/videos/w13/index.m3u8
+  Content-Type: application/vnd.apple.mpegurl
+
+/media/si-p2/videos/w14/index.m3u8
   Content-Type: application/vnd.apple.mpegurl

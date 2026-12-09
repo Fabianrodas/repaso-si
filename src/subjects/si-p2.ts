@@ -1,0 +1,51 @@
+import raw from "../data/si-p2/questions.json";
+import type { Question } from "../quiz/engine";
+import { pad3, type Subject } from "./types";
+
+export const SI_P2: Subject = {
+  id: "si-p2",
+  course: "si",
+  parcial: 2,
+  base: "/si/p2",
+  name: "Sistemas Inteligentes",
+  short: "SI",
+  unit: "Week",
+  unitAbbr: "W",
+  unitWord: "semana",
+  units: [9, 10, 11, 12, 13, 14],
+  unitShort: {
+    9: "Regresión múltiple",
+    10: "VIF y codificación",
+    11: "Ajuste y clasificación",
+    12: "Métricas y validación",
+    13: "Árboles y K-means",
+    14: "Redes neuronales",
+  },
+  unitTopic: {
+    9: "Regresión lineal en Python, regresión múltiple, OLS y descenso del gradiente, homocedasticidad y multicolinealidad",
+    10: "Factor de inflación de la varianza, supuestos de la regresión y codificación de variables categóricas",
+    11: "Sobreajuste y subajuste, regularización L1 y L2, sesgo y varianza, y tipos de clasificación",
+    12: "Matriz de confusión, precisión, recall, F1, umbral, ROC y AUC, escalado de características y validación cruzada",
+    13: "Árboles de decisión con Iris, Gini, clustering, K-means, parámetros e hiperparámetros, y método del codo",
+    14: "K-means en Python y silueta, deep learning, neuronas, funciones de activación, propagación y redes convolucionales",
+  },
+  videos: [
+    { u: 9, dur: "15:52", seconds: 952 },
+    { u: 10, dur: "16:16", seconds: 976 },
+    { u: 11, dur: "11:26", seconds: 686 },
+    { u: 12, dur: "20:43", seconds: 1243 },
+    { u: 13, dur: "22:18", seconds: 1338 },
+    { u: 14, dur: "24:48", seconds: 1489 },
+  ],
+  videoSrc: (u) => `/media/si-p2/videos/w${u}/index.m3u8`,
+  subsSrc: (u) => `/media/si-p2/subs/w${u}.vtt`,
+  slideCount: 257,
+  unitPages: { 9: 2, 10: 30, 11: 65, 12: 88, 13: 138, 14: 197 },
+  slideSrc: (p) => `/media/si-p2/slides/${pad3(p)}.webp`,
+  thumbSrc: (p) => `/media/si-p2/thumbs/${pad3(p)}.webp`,
+  pdfUrl: "/media/si-p2/pdf/Sistemas-Inteligentes-Weeks-9-14.pdf",
+  pdfSize: "10,8 MB",
+  questions: raw as unknown as Question[],
+  storage: "si-p2",
+  favicon: "/favicon.svg",
+};
