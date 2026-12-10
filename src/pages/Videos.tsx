@@ -1,6 +1,6 @@
 import { Bubble } from "../components/Sheet";
 import { navigate } from "../lib/router";
-import { HlsPlayer } from "../components/HlsPlayer";
+import { YouTubePlayer } from "../components/YouTubePlayer";
 import { useSubject } from "../subjects";
 import type { Subject } from "../subjects/types";
 
@@ -9,7 +9,7 @@ const unitLabel = (s: Subject, w: number) => `${s.unitWord === "tema" ? "del Tem
 
 function Player({ w }: { w: number }) {
   const { s } = useSubject();
-  return <HlsPlayer src={s.videoSrc(w)} subs={s.subsSrc(w)} poster={s.slideSrc(s.unitPages[w])} label={`Video ${unitLabel(s, w)}`} posKey={posKey(s)} posId={String(w)} />;
+  return <YouTubePlayer id={s.youtube[w]} poster={s.slideSrc(s.unitPages[w])} label={`Video ${unitLabel(s, w)}`} posKey={posKey(s)} posId={String(w)} />;
 }
 
 export default function Videos({ query }: { query: URLSearchParams }) {
@@ -27,7 +27,7 @@ export default function Videos({ query }: { query: URLSearchParams }) {
         <div className="vinfo">
           <div>
             <h2>{s.unit} {w}: {s.unitShort[w]}</h2>
-            <p>{meta.dur} min, con subtítulos en español</p>
+            <p>{meta.dur} min · <a href={`https://youtu.be/${s.youtube[w]}`} target="_blank" rel="noopener noreferrer">Ver en YouTube</a></p>
           </div>
           <button type="button" className="btn" onClick={() => navigate(href(`/diapositivas?p=${s.unitPages[w]}`))}>Ver diapositivas</button>
         </div>

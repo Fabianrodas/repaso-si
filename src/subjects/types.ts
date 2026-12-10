@@ -9,8 +9,8 @@ export type Review = {
   title: string;
   blurb: string;
   dur: string;
-  src: string;
-  subs: string;
+  /** Id del video en YouTube. */
+  youtube: string;
   poster: string;
   chapters: { t: number; label: string; sub: string }[];
 };
@@ -37,8 +37,8 @@ export type Subject = {
   unitShort: Record<number, string>;
   unitTopic: Record<number, string>;
   videos: VideoMeta[];
-  videoSrc: (u: number) => string;
-  subsSrc: (u: number) => string;
+  /** Id del video de YouTube de cada unidad. */
+  youtube: Record<number, string>;
   slideCount: number;
   /** Primera página de cada unidad en el PDF unificado (página 1 = portada). */
   unitPages: Record<number, number>;

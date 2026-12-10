@@ -12,10 +12,10 @@ Para agregar el Parcial 2 de una materia: crear su configuración (como `src/sub
 En cada parcial:
 
 - **Practicar**: lección de 20 preguntas por unidad, 20 preguntas al azar o el banco completo. Cada pregunta vale de 2 a 5 puntos y la nota final es sobre 100 (se aprueba con 70). Al terminar puedes repasar solo las falladas.
-- **Videos**: un video narrado por unidad, con subtítulos en español.
+- **Videos**: un video narrado por unidad, alojado en YouTube (ids en `youtube` de cada `src/subjects/*.ts`). El iframe se carga solo al darle play.
 - **Diapositivas**: el PDF unificado (con ejemplos y ejercicios resueltos extra) y su descarga.
 
-En cada materia, la página principal tiene además el **Repaso final**: un video de ~40 minutos con los conceptos más importantes y capítulos que saltan a cada parte (`review` en `src/subjects/si.ts` e `is2.ts`; videos en `public/media/videos/final` y `public/media/is2/videos/final`).
+En cada materia, la página principal tiene además el **Repaso final**: un video de ~40 minutos con los conceptos más importantes y capítulos que saltan a cada parte (`review` en `src/subjects/si.ts` e `is2.ts`; videos en YouTube; portadas en `public/media/review/`).
 
 Las rutas antiguas redirigen al Parcial 1: `/quiz`, `/videos`, `/diapositivas` y `/resultados` van a `/si/p1/...`, y `/si/videos` o `/is2/quiz` a `/si/p1/videos` o `/is2/p1/quiz`. El avance guardado del Parcial 1 se conserva (usa las mismas claves de localStorage que antes).
 
@@ -49,7 +49,7 @@ npm run preview   # sirve dist/ en http://localhost:4173
 | Nota para aprobar y reglas de calificación | `src/quiz/engine.ts` (`PASS`, `grade`) |
 | Nombre y GitHub del footer | `src/subjects/index.ts` (`SITE`) |
 | Colores de modo claro y oscuro (vino para SI, azul marino para IS2) | `src/styles/tokens.css` |
-| Videos (HLS), subtítulos, diapositivas y PDF | `public/media/` (SI) y `public/media/is2/` (IS2) |
+| Diapositivas, PDF y portadas del repaso final | `public/media/` (SI) y `public/media/is2/` (IS2) |
 
 ### Formato de una pregunta
 

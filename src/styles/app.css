@@ -250,7 +250,7 @@ a.part-in:hover { border-color: var(--accent-line); }
 }
 .rf-player { background: #000; display: flex; align-items: center; min-width: 0; }
 .rf-player .player { width: 100%; margin: 0; }
-.rf-player video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 0; background: #000; }
+.rf-player .yt { border-radius: 0; }
 .rf-info { display: flex; flex-direction: column; min-width: 0; padding: 18px 16px 14px 20px; gap: 6px; }
 /* en pantalla ancha, el alto lo pone el video: la columna de capítulos no lo estira (sobrante con scroll) */
 @media (min-width: 1101px) { .rf-info { height: 0; min-height: 100%; overflow: auto; } }
@@ -502,8 +502,21 @@ a.part-in:hover { border-color: var(--accent-line); }
 /* ---------------------------------------------------------------- videos */
 .videos { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
 .v-main { min-width: 0; }
-.player video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: var(--r-lg); }
+.yt { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: var(--r-lg); overflow: hidden; }
+.yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.yt-cover { position: absolute; inset: 0; padding: 0; border: 0; background: #000; cursor: pointer; display: block; width: 100%; }
+.yt-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.yt-play {
+  position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%;
+  display: grid; place-items: center; padding-left: 3px; color: #fff; background: rgba(20, 20, 24, 0.62);
+  transition: background 0.15s, transform 0.15s;
+}
+.yt-cover:hover .yt-play { background: var(--accent-fill); }
+.yt-cover:active .yt-play { transform: scale(0.96); }
+.yt-cover:focus-visible { outline: none; }
+.yt-cover:focus-visible .yt-play { outline: 2px solid #fff; outline-offset: 3px; background: var(--accent-fill); }
 .player-error { margin-top: 10px; color: var(--bad); font-size: 15px; }
+.player-error a, .vinfo p a { color: var(--accent); }
 .vinfo { margin-top: 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; }
 .vinfo h2 { font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
 .vinfo p { color: var(--faint); font-size: 14px; }
