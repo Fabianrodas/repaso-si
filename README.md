@@ -4,7 +4,7 @@ App web para repasar dos materias. La página de inicio (`/`) deja elegir la mat
 
 | Materia | Parcial 1 | Unidades | Preguntas | Videos | Diapositivas | Parcial 2 |
 | --- | --- | --- | --- | --- | --- | --- |
-| Sistemas Inteligentes | `/si/p1` | Weeks 1 a 7 | 140 | 7 | 273 | `/si/p2`: Weeks 9 a 14, 120 preguntas, 6 videos, 257 diapositivas |
+| Sistemas Inteligentes | `/si/p1` | Weeks 1 a 7 | 140 | 7 | 273 | `/si/p2`: Weeks 9 a 15, 141 preguntas, 7 videos, 286 diapositivas |
 | Ingeniería de Software II | `/is2/p1` | Temas 1 a 8 | 160 | 8 | 289 | pendiente |
 
 Para agregar el Parcial 2 de una materia: crear su configuración (como `src/subjects/si.ts`, con `id: "si-p2"`, `parcial: 2`, `base: "/si/p2"` y su propio `storage`, por ejemplo `"si-p2"`) y ponerla en `subject` de ese parcial en `COURSES` (`src/subjects/index.ts`). Mientras sea `null`, el parcial aparece como «Todavía sin contenido».

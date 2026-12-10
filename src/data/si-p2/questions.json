@@ -2247,5 +2247,387 @@
   "explain": "La entrada son píxeles de 0 a 255, normalizados.",
   "src": "Week 14 · Types of layers in convolutional neural networks",
   "page": 254
+ },
+ {
+  "id": "w15-01",
+  "w": 15,
+  "topic": "Tipos de redes",
+  "type": "mc",
+  "pts": 3,
+  "q": "¿Cuál de estas NO es una de las clasificaciones de redes neuronales artificiales vistas en clase?",
+  "options": [
+   "Red de K vecinos",
+   "Convolucional (CNN)",
+   "Recurrente (RNN)",
+   "Transformers"
+  ],
+  "answer": 0,
+  "explain": "Las cuatro son CNN, deconvolucional, RNN y Transformers.",
+  "src": "Week 15 · Classification of artificial neural networks",
+  "page": 259
+ },
+ {
+  "id": "w15-02",
+  "w": 15,
+  "topic": "Capa convolucional",
+  "type": "mc",
+  "pts": 3,
+  "q": "En una capa convolucional, ¿qué se define?",
+  "options": [
+   "El número de kernels (filtros) y su tamaño",
+   "El número de clases de salida",
+   "La tasa de aprendizaje",
+   "El número de épocas"
+  ],
+  "answer": 0,
+  "explain": "Los kernels suelen ser matrices cuadradas, como 3×3 o 4×4.",
+  "src": "Week 15 · Convolutional layer",
+  "page": 267
+ },
+ {
+  "id": "w15-03",
+  "w": 15,
+  "topic": "Convolución",
+  "type": "mc",
+  "pts": 4,
+  "q": "¿En qué consiste la convolución?",
+  "options": [
+   "En el producto escalar entre el filtro y los píxeles que cubre (el campo receptivo)",
+   "En tomar el máximo de cada bloque",
+   "En aplanar la imagen en un vector",
+   "En sumar todos los píxeles de la imagen"
+  ],
+  "answer": 0,
+  "explain": "El resultado de cada posición es un valor del mapa de salida.",
+  "src": "Week 15 · Convolution",
+  "page": 268
+ },
+ {
+  "id": "w15-04",
+  "w": 15,
+  "topic": "Convolución",
+  "type": "input",
+  "pts": 5,
+  "q": "Bloque de la imagen [1, 1, 1; 0, 1, 1; 0, 0, 1] y filtro [1, 0, 1; 0, 1, 0; 1, 0, 1]. ¿Cuánto vale la convolución en esa posición?",
+  "answer": [
+   "4"
+  ],
+  "numeric": true,
+  "placeholder": "Escribe un número",
+  "explain": "1·1 + 1·1 + 1·1 + 1·1 (esquinas y centro que coinciden) = 4.",
+  "src": "Week 15 · Convolution",
+  "page": 268
+ },
+ {
+  "id": "w15-05",
+  "w": 15,
+  "topic": "Convolución",
+  "type": "input",
+  "pts": 4,
+  "q": "Una imagen de 5×5 y un filtro de 3×3 con stride 1. ¿Cuántas filas tiene el mapa de salida?",
+  "answer": [
+   "3"
+  ],
+  "numeric": true,
+  "placeholder": "Escribe un número",
+  "explain": "5 − 3 + 1 = 3: el mapa es de 3×3.",
+  "src": "Week 15 · Convolution",
+  "page": 268
+ },
+ {
+  "id": "w15-06",
+  "w": 15,
+  "topic": "Convolución",
+  "type": "mc",
+  "pts": 4,
+  "q": "Imagen con a, b, e, f en la esquina superior izquierda y kernel [w, x; y, z]. ¿Cuál es el primer valor del mapa de activación?",
+  "options": [
+   "aw + bx + ey + fz",
+   "a + b + e + f",
+   "max(a, b, e, f)",
+   "(aw + bx + ey + fz) / 4"
+  ],
+  "answer": 0,
+  "explain": "Cada píxel se multiplica por el peso que tiene encima y se suma.",
+  "src": "Week 15 · Convolution - operation",
+  "page": 270
+ },
+ {
+  "id": "w15-07",
+  "w": 15,
+  "topic": "RGB",
+  "type": "tf",
+  "pts": 4,
+  "q": "En una imagen RGB, el filtro tiene una capa por canal y se suman los tres resultados (más el sesgo) para obtener un solo valor de salida.",
+  "answer": true,
+  "explain": "Un filtro produce un mapa de salida; con dos filtros, W0 y W1, salen dos mapas.",
+  "src": "Week 15 · Convolution for a RGB image",
+  "page": 271
+ },
+ {
+  "id": "w15-08",
+  "w": 15,
+  "topic": "Mapa de activación",
+  "type": "mc",
+  "pts": 3,
+  "q": "¿Qué es un mapa de activación?",
+  "options": [
+   "El resultado de aplicar un filtro convolucional: las características que detectó",
+   "La imagen de entrada normalizada",
+   "El vector de probabilidades de salida",
+   "La lista de pesos de la red"
+  ],
+  "answer": 0,
+  "explain": "Puede detectar bordes, patrones, texturas, colores o formas.",
+  "src": "Week 15 · Activation map",
+  "page": 272
+ },
+ {
+  "id": "w15-09",
+  "w": 15,
+  "topic": "Mapa de activación",
+  "type": "tf",
+  "pts": 3,
+  "q": "Las primeras capas de una CNN generan mapas con características complejas y abstractas, y las más profundas, características simples como bordes.",
+  "answer": false,
+  "explain": "Es al revés: primero rasgos simples, luego más complejos y abstractos.",
+  "src": "Week 15 · Activation map",
+  "page": 273
+ },
+ {
+  "id": "w15-10",
+  "w": 15,
+  "topic": "Pooling",
+  "type": "multi",
+  "pts": 4,
+  "q": "¿Para qué sirve la capa de pooling? Marca todas las correctas.",
+  "options": [
+   "Reducir el tamaño del mapa de activación",
+   "Facilitar la ejecución en GPU",
+   "Reducir el sobreajuste",
+   "Aumentar el número de clases"
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ],
+  "explain": "Los dos tipos son max pooling y average pooling.",
+  "src": "Week 15 · Pooling layer",
+  "page": 275
+ },
+ {
+  "id": "w15-11",
+  "w": 15,
+  "topic": "Max pooling",
+  "type": "input",
+  "pts": 4,
+  "q": "Max pooling 2×2 sobre el bloque [4, 9; 0, 8]. ¿Qué valor sale?",
+  "answer": [
+   "9"
+  ],
+  "numeric": true,
+  "placeholder": "Escribe un número",
+  "explain": "El máximo de 4, 9, 0 y 8 es 9.",
+  "src": "Week 15 · Max pooling",
+  "page": 276
+ },
+ {
+  "id": "w15-12",
+  "w": 15,
+  "topic": "Average pooling",
+  "type": "input",
+  "pts": 5,
+  "q": "Average pooling 2×2 sobre el bloque [−1, −6; −4, −5]. ¿Qué valor sale?",
+  "answer": [
+   "-4"
+  ],
+  "numeric": true,
+  "placeholder": "Escribe un número",
+  "explain": "(−1 − 6 − 4 − 5) / 4 = −16 / 4 = −4.",
+  "src": "Week 15 · Max pooling & average pooling",
+  "page": 277
+ },
+ {
+  "id": "w15-13",
+  "w": 15,
+  "topic": "Pooling",
+  "type": "match",
+  "pts": 4,
+  "q": "Relaciona cada tipo de pooling con su resultado sobre el bloque [2, 3; 5, −2].",
+  "pairs": [
+   [
+    "Max pooling",
+    "5"
+   ],
+   [
+    "Average pooling",
+    "2"
+   ]
+  ],
+  "explain": "Máximo: 5. Promedio: (2 + 3 + 5 − 2) / 4 = 2.",
+  "extra": [
+   "8"
+  ],
+  "src": "Week 15 · Max pooling & average pooling",
+  "page": 277
+ },
+ {
+  "id": "w15-14",
+  "w": 15,
+  "topic": "Totalmente conectada",
+  "type": "mc",
+  "pts": 4,
+  "q": "¿Qué produce la capa totalmente conectada al final de una CNN?",
+  "options": [
+   "Un vector del tamaño del número de clases, con la probabilidad de cada una",
+   "Un mapa de activación",
+   "La imagen reducida a la mitad",
+   "Los filtros de la primera capa"
+  ],
+  "answer": 0,
+  "explain": "Aplica una combinación lineal y una función de activación.",
+  "src": "Week 15 · Fully connected layer",
+  "page": 278
+ },
+ {
+  "id": "w15-15",
+  "w": 15,
+  "topic": "Stride",
+  "type": "input",
+  "pts": 5,
+  "q": "Imagen de 7×7, filtro de 3×3 y stride 2. ¿De qué tamaño es la salida? (escribe un lado)",
+  "answer": [
+   "3"
+  ],
+  "numeric": true,
+  "placeholder": "Escribe un número",
+  "explain": "(7 − 3) / 2 + 1 = 3.",
+  "src": "Week 15 · Stride",
+  "page": 279
+ },
+ {
+  "id": "w15-16",
+  "w": 15,
+  "topic": "Stride",
+  "type": "mc",
+  "pts": 3,
+  "q": "¿Qué es el stride?",
+  "options": [
+   "Cuántas posiciones se mueve el kernel en cada paso",
+   "El tamaño del filtro",
+   "El número de filtros",
+   "El número de capas"
+  ],
+  "answer": 0,
+  "explain": "Con un stride mayor, la salida es más pequeña.",
+  "src": "Week 15 · Stride",
+  "page": 279
+ },
+ {
+  "id": "w15-17",
+  "w": 15,
+  "topic": "Hiperparámetros",
+  "type": "mc",
+  "pts": 3,
+  "q": "¿Qué valores típicos se usan para los hiperparámetros del max pooling?",
+  "options": [
+   "F = 2, S = 2 o F = 3, S = 2",
+   "F = 5, S = 5",
+   "F = 1, S = 1",
+   "F = 7, S = 3"
+  ],
+  "answer": 0,
+  "explain": "F es el tamaño del filtro y S el stride.",
+  "src": "Week 15 · Some considerations when creating a CNN",
+  "page": 281
+ },
+ {
+  "id": "w15-18",
+  "w": 15,
+  "topic": "Librerías",
+  "type": "match",
+  "pts": 4,
+  "q": "Relaciona cada librería con su descripción.",
+  "pairs": [
+   [
+    "TensorFlow",
+    "Desarrollada por Google, de código abierto y compatible con GPU"
+   ],
+   [
+    "Keras",
+    "De alto nivel, creada por François Chollet, se integra con TensorFlow"
+   ],
+   [
+    "PyTorch",
+    "La tercera librería popular para redes neuronales en Python"
+   ]
+  ],
+  "explain": "TensorFlow y Keras se lanzaron en 2015.",
+  "src": "Week 15 · TensorFlow",
+  "page": 282
+ },
+ {
+  "id": "w15-19",
+  "w": 15,
+  "topic": "Épocas",
+  "type": "input",
+  "pts": 5,
+  "q": "Con 1000 muestras y batch size = 10, ¿cuántas iteraciones tiene una época?",
+  "answer": [
+   "100"
+  ],
+  "numeric": true,
+  "placeholder": "Escribe un número",
+  "explain": "1000 / 10 = 100 iteraciones.",
+  "src": "Week 15 · Training a Convolutional Neural Network in Python",
+  "page": 284
+ },
+ {
+  "id": "w15-20",
+  "w": 15,
+  "topic": "Entrenamiento",
+  "type": "match",
+  "pts": 4,
+  "q": "Relaciona cada concepto con su definición.",
+  "pairs": [
+   [
+    "Batch size",
+    "Número de muestras que se entrenan en cada iteración"
+   ],
+   [
+    "Época",
+    "Número de veces que se recorre el dataset completo"
+   ],
+   [
+    "Optimizador",
+    "Ajusta los pesos para reducir el error"
+   ]
+  ],
+  "explain": "En cada iteración se ajustan los pesos con un lote.",
+  "src": "Week 15 · Training a Convolutional Neural Network in Python",
+  "page": 284
+ },
+ {
+  "id": "w15-21",
+  "w": 15,
+  "topic": "Optimizadores",
+  "type": "multi",
+  "pts": 3,
+  "q": "¿Cuáles son optimizadores comunes al entrenar una red neuronal? Marca todos.",
+  "options": [
+   "SGD",
+   "Adam",
+   "RMSprop",
+   "Softmax"
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ],
+  "explain": "Softmax es una función de activación, no un optimizador.",
+  "src": "Week 15 · Optimizers in Keras",
+  "page": 286
  }
 ]

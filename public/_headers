@@ -84,3 +84,6 @@
 
 /media/si-p2/videos/w14/index.m3u8
   Content-Type: application/vnd.apple.mpegurl
+
+/media/si-p2/videos/w15/index.m3u8
+  Content-Type: application/vnd.apple.mpegurl
