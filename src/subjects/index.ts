@@ -1,6 +1,7 @@
 import { createContext, useContext } from "react";
 import { makeBank, type Bank } from "../quiz/engine";
 import { IS2_P1 } from "./is2";
+import { IS2_P2 } from "./is2-p2";
 import { SI_P1 } from "./si";
 import { SI_P2 } from "./si-p2";
 import type { Course, Subject } from "./types";
@@ -15,7 +16,7 @@ export const SITE = {
 /** Para agregar el Parcial 2 de una materia: crear su archivo (como si.ts) y ponerlo en subject. */
 export const COURSES: Course[] = [
   { id: "si", name: "Sistemas Inteligentes", short: "SI", base: "/si", favicon: "/favicon.svg", parts: [{ n: 1, subject: SI_P1 }, { n: 2, subject: SI_P2 }] },
-  { id: "is2", name: "Ingeniería de Software II", short: "IS2", base: "/is2", favicon: "/favicon-is2.svg", parts: [{ n: 1, subject: IS2_P1 }, { n: 2, subject: null }] },
+  { id: "is2", name: "Ingeniería de Software II", short: "IS2", base: "/is2", favicon: "/favicon-is2.svg", parts: [{ n: 1, subject: IS2_P1 }, { n: 2, subject: IS2_P2 }] },
 ];
 
 export const SUBJECTS: Subject[] = COURSES.flatMap((c) => c.parts.flatMap((p) => (p.subject ? [p.subject] : [])));

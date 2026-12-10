@@ -1,0 +1,2233 @@
+[
+{
+"id": "t9-01",
+"w": 9,
+"topic": "Concepto",
+"type": "mc",
+"pts": 3,
+"q": "¿Qué tipo de técnica de prueba es una tabla de decisión?",
+"options": [
+"Funcional, de caja negra: se diseña desde la especificación",
+"Estructural, de caja blanca: se diseña desde el código",
+"Una técnica de inspección estática",
+"Una prueba de rendimiento"
+],
+"answer": 0,
+"explain": "Se diseñan las pruebas a partir de la especificación, sin mirar el código.",
+"src": "Tema 9 · ¿Qué es una tabla de decisión?",
+"page": 5
+},
+{
+"id": "t9-02",
+"w": 9,
+"topic": "Concepto",
+"type": "multi",
+"pts": 3,
+"q": "¿Cuándo conviene usar una tabla de decisión? Marca todas las correctas.",
+"options": [
+"Cuando hay muchas combinaciones posibles de condiciones",
+"Cuando varias acciones dependen de conjuntos de condiciones",
+"Cuando la especificación tiene reglas SI – ENTONCES – SI NO anidadas",
+"Cuando solo hay una entrada numérica con un rango"
+],
+"answer": [
+0,
+1,
+2
+],
+"explain": "Una sola entrada con un rango se prueba mejor con valores límite o clases de equivalencia.",
+"src": "Tema 9 · ¿Qué es una tabla de decisión?",
+"page": 5
+},
+{
+"id": "t9-03",
+"w": 9,
+"topic": "Estructura",
+"type": "match",
+"pts": 4,
+"q": "Relaciona cada parte de la tabla con su contenido.",
+"pairs": [
+[
+"Stub de condiciones",
+"Lista de las condiciones (entradas)"
+],
+[
+"Entradas de condiciones",
+"V, F o «—» en cada regla"
+],
+[
+"Stub de acciones",
+"Lista de las acciones (salidas)"
+],
+[
+"Entradas de acciones",
+"X si la acción se ejecuta"
+]
+],
+"explain": "Cada columna de la tabla es una regla, y cada regla un caso de prueba.",
+"src": "Tema 9 · Anatomía de una tabla de decisión",
+"page": 8
+},
+{
+"id": "t9-04",
+"w": 9,
+"topic": "Estructura",
+"type": "tf",
+"pts": 3,
+"q": "En una tabla de decisión, cada columna (regla) corresponde a un caso de prueba.",
+"answer": true,
+"explain": "Por eso con N condiciones booleanas hay 2ᴺ casos antes de reducir.",
+"src": "Tema 9 · Anatomía de una tabla de decisión",
+"page": 8
+},
+{
+"id": "t9-05",
+"w": 9,
+"topic": "Lectura de reglas",
+"type": "mc",
+"pts": 3,
+"q": "¿Qué diferencia hay entre entrada limitada y entrada extendida?",
+"options": [
+"Limitada usa valores S/N o V/F; extendida usa valores o rangos (p. ej., >40)",
+"Limitada tiene menos reglas que extendida",
+"Extendida solo se usa para acciones",
+"No hay diferencia: son sinónimos"
+],
+"answer": 0,
+"explain": "La regla 1 del ejemplo usa S/N; la regla 2 usa valores como >40 o <100.",
+"src": "Tema 9 · Cómo se lee una regla",
+"page": 9
+},
+{
+"id": "t9-06",
+"w": 9,
+"topic": "Número de reglas",
+"type": "input",
+"pts": 3,
+"q": "¿Cuántas reglas tiene la tabla completa con 3 condiciones booleanas?",
+"answer": [
+"8"
+],
+"numeric": true,
+"placeholder": "Escribe un número",
+"explain": "2³ = 8.",
+"src": "Tema 9 · Paso 1: identificar condiciones y acciones",
+"page": 13
+},
+{
+"id": "t9-07",
+"w": 9,
+"topic": "Número de reglas",
+"type": "input",
+"pts": 4,
+"q": "Una tabla tiene 2 condiciones booleanas y una condición con 3 valores. ¿Cuántas reglas tiene la tabla completa?",
+"answer": [
+"12"
+],
+"numeric": true,
+"placeholder": "Escribe un número",
+"explain": "El número de reglas es el producto de los valores: 2 × 2 × 3 = 12.",
+"src": "Tema 9 · Ejemplo adicional: ¿Cuántas reglas debe tener la tabla?",
+"page": 17
+},
+{
+"id": "t9-08",
+"w": 9,
+"topic": "Número de reglas",
+"type": "input",
+"pts": 4,
+"q": "Una regla de negocio tiene 5 condiciones booleanas. ¿Cuántas reglas tiene la tabla completa?",
+"answer": [
+"32"
+],
+"numeric": true,
+"placeholder": "Escribe un número",
+"explain": "2⁵ = 32.",
+"src": "Tema 9 · Paso 1: identificar condiciones y acciones",
+"page": 13
+},
+{
+"id": "t9-09",
+"w": 9,
+"topic": "Valores límite",
+"type": "mc",
+"pts": 4,
+"q": "La especificación no dice qué pasa con exactamente $500 en pedidos. ¿Qué técnica conviene combinar con la tabla?",
+"options": [
+"Análisis de valores límite",
+"Pruebas de carga",
+"Pruebas de mutación",
+"Integración Big Bang"
+],
+"answer": 0,
+"explain": "La tabla asume «≤ 500», y el análisis de valores límite prueba ese borde exacto.",
+"src": "Tema 9 · Paso 2: construir la tabla de decisión",
+"page": 14
+},
+{
+"id": "t9-10",
+"w": 9,
+"topic": "Casos de prueba",
+"type": "mc",
+"pts": 4,
+"q": "Cliente recurrente, riesgo alto y $200 en pedidos previos. ¿Qué resultado espera la tabla del ejemplo?",
+"options": [
+"Envío gratis + verificar crédito",
+"Solo envío gratis",
+"Descuento 20% + verificar crédito",
+"Solo descuento 20%"
+],
+"answer": 0,
+"explain": "Es la regla 6: recurrente, riesgo alto y pedidos ≤ $500.",
+"src": "Tema 9 · Paso 4: derivar los casos de prueba",
+"page": 16
+},
+{
+"id": "t9-11",
+"w": 9,
+"topic": "Reducción",
+"type": "mc",
+"pts": 3,
+"q": "¿Qué significa el símbolo «—» en una tabla de decisión?",
+"options": [
+"Condición indiferente: su valor no cambia el resultado en esa regla",
+"La condición es falsa",
+"La regla no se prueba",
+"Falta información en la especificación"
+],
+"answer": 0,
+"explain": "Al ejecutar la prueba se elige cualquier dato válido para esa condición.",
+"src": "Tema 9 · Condiciones indiferentes: el símbolo «—»",
+"page": 19
+},
+{
+"id": "t9-12",
+"w": 9,
+"topic": "Reducción",
+"type": "tf",
+"pts": 3,
+"q": "En el ejemplo, el total de pedidos importa para todos los clientes nuevos.",
+"answer": false,
+"explain": "Solo importa para clientes recurrentes con riesgo alto; en los demás casos es indiferente.",
+"src": "Tema 9 · Condiciones indiferentes: el símbolo «—»",
+"page": 19
+},
+{
+"id": "t9-13",
+"w": 9,
+"topic": "Reducción",
+"type": "mc",
+"pts": 4,
+"q": "¿Cuándo se pueden fusionar dos reglas?",
+"options": [
+"Cuando producen las mismas acciones y difieren en una sola condición",
+"Cuando tienen las mismas condiciones",
+"Cuando ninguna ejecuta acciones",
+"Siempre que sean adyacentes en la tabla"
+],
+"answer": 0,
+"explain": "La condición en que difieren pasa a ser indiferente («—»).",
+"src": "Tema 9 · Detección de redundancia",
+"page": 20
+},
+{
+"id": "t9-14",
+"w": 9,
+"topic": "Reducción",
+"type": "input",
+"pts": 4,
+"q": "La tabla del ejemplo pasó de 8 a 5 reglas. ¿Qué porcentaje de pruebas se ahorró?",
+"answer": [
+"37.5",
+"37,5"
+],
+"numeric": true,
+"placeholder": "%",
+"explain": "3 / 8 = 37,5 %, con la misma cobertura de reglas.",
+"src": "Tema 9 · Tabla de decisión después del análisis",
+"page": 21
+},
+{
+"id": "t9-15",
+"w": 9,
+"topic": "Automatización",
+"type": "mc",
+"pts": 3,
+"q": "¿Cómo se lleva una tabla de decisión reducida a código de pruebas?",
+"options": [
+"Como una prueba parametrizada: cada regla es una fila de datos",
+"Con un método de prueba distinto por cada condición",
+"Con una sola prueba que recorre todas las reglas en un bucle manual",
+"No se puede automatizar"
+],
+"answer": 0,
+"explain": "En Python con pytest.mark.parametrize; en Java con @ParameterizedTest + @CsvSource; en Jest con test.each.",
+"src": "Tema 9 · De la tabla al código: pruebas parametrizadas",
+"page": 23
+},
+{
+"id": "t9-16",
+"w": 9,
+"topic": "Automatización",
+"type": "match",
+"pts": 3,
+"q": "Relaciona cada lenguaje con su forma de parametrizar pruebas.",
+"pairs": [
+[
+"Python",
+"pytest.mark.parametrize"
+],
+[
+"Java",
+"JUnit 5 @ParameterizedTest + @CsvSource"
+],
+[
+"JavaScript",
+"Jest test.each"
+]
+],
+"explain": "Un solo método de prueba, una ejecución por regla.",
+"src": "Tema 9 · De la tabla al código: pruebas parametrizadas",
+"page": 23
+},
+{
+"id": "t9-17",
+"w": 9,
+"topic": "Buenas prácticas",
+"type": "multi",
+"pts": 3,
+"q": "¿Qué buenas prácticas se recomiendan con tablas de decisión?",
+"options": [
+"Verificar la completitud contando las reglas",
+"Verificar la consistencia: una combinación no puede dar acciones distintas",
+"Dividir las tablas grandes en subreglas",
+"Eliminar todas las condiciones indiferentes"
+],
+"answer": [
+0,
+1,
+2
+],
+"explain": "Las condiciones indiferentes son justamente una forma de reducir; no se eliminan.",
+"src": "Tema 9 · Buenas prácticas y tendencias actuales",
+"page": 24
+},
+{
+"id": "t9-18",
+"w": 9,
+"topic": "Buenas prácticas",
+"type": "mc",
+"pts": 3,
+"q": "¿Qué estándar define tablas de decisión ejecutables en motores como Camunda o Drools?",
+"options": [
+"DMN (OMG)",
+"IEEE 829",
+"ISTQB",
+"UML"
+],
+"answer": 0,
+"explain": "DMN: Decision Model and Notation.",
+"src": "Tema 9 · Buenas prácticas y tendencias actuales",
+"page": 24
+},
+{
+"id": "t9-19",
+"w": 9,
+"topic": "Ejercicio",
+"type": "input",
+"pts": 5,
+"q": "En el ejercicio del préstamo (ingresos ≥ $1.000, deudas vencidas, garante), ¿cuántas reglas quedan en la tabla reducida?",
+"answer": [
+"4"
+],
+"numeric": true,
+"placeholder": "Escribe un número",
+"explain": "Ingresos altos con deudas y garante, con deudas sin garante, sin deudas, e ingresos bajos.",
+"src": "Tema 9 · Ejemplo adicional: Ejercicio resuelto: tabla reducida y casos",
+"page": 26
+},
+{
+"id": "t9-20",
+"w": 9,
+"topic": "Ejercicio",
+"type": "mc",
+"pts": 4,
+"q": "En el ejercicio del préstamo, ¿qué caso sale del análisis de valores límite?",
+"options": [
+"Ingresos de exactamente $1.000 sin deudas → aprobar",
+"Ingresos de $800 → rechazar",
+"Ingresos de $1.500 con deudas y sin garante → rechazar",
+"Ingresos de $1.500 sin deudas → aprobar"
+],
+"answer": 0,
+"explain": "La regla dice «≥ $1.000», así que el borde exacto debe aprobarse.",
+"src": "Tema 9 · Ejemplo adicional: Ejercicio resuelto: tabla reducida y casos",
+"page": 26
+},
+{
+"id": "t10-01",
+"w": 10,
+"topic": "Concepto",
+"type": "mc",
+"pts": 3,
+"q": "¿En qué se basan las pruebas de camino?",
+"options": [
+"En el código fuente o pseudocódigo del programa",
+"En la especificación de requisitos",
+"En las opiniones de los usuarios",
+"En el plan de pruebas"
+],
+"answer": 0,
+"explain": "Son estructurales (caja blanca): no usan la especificación.",
+"src": "Tema 10 · ¿Qué son las pruebas de camino?",
+"page": 33
+},
+{
+"id": "t10-02",
+"w": 10,
+"topic": "Grafos",
+"type": "match",
+"pts": 3,
+"q": "Relaciona cada término con su definición.",
+"pairs": [
+[
+"indeg(n)",
+"Aristas que llegan al nodo"
+],
+[
+"outdeg(n)",
+"Aristas que salen del nodo"
+],
+[
+"Nodo fuente",
+"indeg = 0"
+],
+[
+"Nodo sumidero",
+"outdeg = 0"
+]
+],
+"explain": "deg(n) es el total de aristas conectadas al nodo.",
+"src": "Tema 10 · Grafos: terminología",
+"page": 38
+},
+{
+"id": "t10-03",
+"w": 10,
+"topic": "Grafos",
+"type": "tf",
+"pts": 3,
+"q": "En un grafo de flujo de control, los puntos de decisión son los nodos con grado de salida ≥ 2.",
+"answer": true,
+"explain": "En las diapositivas aparecen en ocre: if, case y bucles.",
+"src": "Tema 10 · Estructuras de control como grafos",
+"page": 36
+},
+{
+"id": "t10-04",
+"w": 10,
+"topic": "Rutas DD",
+"type": "mc",
+"pts": 3,
+"q": "¿Qué es el grafo de rutas DD?",
+"options": [
+"El CFG simplificado: cada ruta de decisión a decisión se colapsa en un nodo",
+"El grafo de llamadas entre módulos",
+"Un diagrama de casos de uso",
+"El grafo de los pares definición-uso"
+],
+"answer": 0,
+"explain": "DD = de decisión a decisión.",
+"src": "Tema 10 · Del CFG al grafo de rutas DD",
+"page": 41
+},
+{
+"id": "t10-05",
+"w": 10,
+"topic": "Rutas DD",
+"type": "match",
+"pts": 4,
+"q": "Relaciona cada caso de ruta DD con su descripción.",
+"pairs": [
+[
+"Caso 1",
+"Un nodo con indeg = 0 (fuente)"
+],
+[
+"Caso 2",
+"Un nodo con outdeg = 0 (sumidero)"
+],
+[
+"Caso 3",
+"Un nodo con indeg ≥ 2 u outdeg ≥ 2"
+],
+[
+"Caso 5",
+"Cadena de nodos con entrada y salida únicas"
+]
+],
+"explain": "El caso 4 es un solo nodo con una entrada y una salida.",
+"src": "Tema 10 · ¿Qué es una ruta DD?",
+"page": 42
+},
+{
+"id": "t10-06",
+"w": 10,
+"topic": "Caminos independientes",
+"type": "tf",
+"pts": 3,
+"q": "Un camino independiente contiene al menos una arista que ningún camino anterior había recorrido.",
+"answer": true,
+"explain": "Introduce un nuevo conjunto de sentencias o una nueva condición.",
+"src": "Tema 10 · Caminos independientes (de base)",
+"page": 45
+},
+{
+"id": "t10-07",
+"w": 10,
+"topic": "Factibilidad",
+"type": "mc",
+"pts": 4,
+"q": "¿Qué es un camino infactible?",
+"options": [
+"Un camino posible en el grafo que ningún dato de entrada puede recorrer",
+"Un camino con bucles",
+"Un camino que no pasa por el nodo fuente",
+"Un camino más largo que V(G)"
+],
+"answer": 0,
+"explain": "En TRIANGLE: asignar IsATriangle = F y luego tomar la rama «es triángulo».",
+"src": "Tema 10 · ¡Cuidado! Un camino puede ser infactible",
+"page": 48
+},
+{
+"id": "t10-08",
+"w": 10,
+"topic": "Factibilidad",
+"type": "order",
+"pts": 3,
+"q": "Ordena la estrategia recomendada para obtener caminos independientes.",
+"items": [
+"Generar un camino factible de referencia (baseline)",
+"Cambiar una decisión a la vez",
+"Descartar los caminos lógicamente imposibles"
+],
+"explain": "Primero la base; luego una decisión a la vez; y verificar que cada camino sea factible.",
+"src": "Tema 10 · ¡Cuidado! Un camino puede ser infactible",
+"page": 48
+},
+{
+"id": "t10-09",
+"w": 10,
+"topic": "Complejidad ciclomática",
+"type": "multi",
+"pts": 4,
+"q": "¿Cuáles son formas equivalentes de calcular V(G)? Marca todas.",
+"options": [
+"e − n + 2",
+"Nodos de decisión + 1",
+"Número de regiones del grafo",
+"Número de nodos sumidero"
+],
+"answer": [
+0,
+1,
+2
+],
+"explain": "Las tres dan el mismo valor en un grafo bien formado.",
+"src": "Tema 10 · Métrica ciclomática de McCabe",
+"page": 50
+},
+{
+"id": "t10-10",
+"w": 10,
+"topic": "Complejidad ciclomática",
+"type": "input",
+"pts": 4,
+"q": "Un grafo tiene 11 aristas y 9 nodos. ¿Cuánto vale V(G)?",
+"answer": [
+"4"
+],
+"numeric": true,
+"placeholder": "Escribe un número",
+"explain": "11 − 9 + 2 = 4.",
+"src": "Tema 10 · Métrica ciclomática de McCabe",
+"page": 50
+},
+{
+"id": "t10-11",
+"w": 10,
+"topic": "Complejidad ciclomática",
+"type": "input",
+"pts": 4,
+"q": "Una función tiene 3 if y 1 while, sin condiciones compuestas. ¿Cuánto vale V(G)?",
+"answer": [
+"5"
+],
+"numeric": true,
+"placeholder": "Escribe un número",
+"explain": "4 decisiones + 1 = 5.",
+"src": "Tema 10 · Métrica ciclomática de McCabe",
+"page": 50
+},
+{
+"id": "t10-12",
+"w": 10,
+"topic": "Complejidad ciclomática",
+"type": "mc",
+"pts": 3,
+"q": "Según la referencia práctica de McCabe/NIST, ¿cómo se clasifica un módulo con V(G) = 15?",
+"options": [
+"Moderada",
+"Simple, bajo riesgo",
+"Compleja, alto riesgo",
+"Difícil de probar"
+],
+"answer": 0,
+"explain": "1–10 simple; 11–20 moderada; 21–50 compleja; >50 difícil de probar.",
+"src": "Tema 10 · Métrica ciclomática de McCabe",
+"page": 50
+},
+{
+"id": "t10-13",
+"w": 10,
+"topic": "Complejidad ciclomática",
+"type": "tf",
+"pts": 3,
+"q": "V(G) es el límite inferior del número de pruebas para la cobertura de caminos.",
+"answer": true,
+"explain": "Indica el mínimo de caminos independientes a cubrir.",
+"src": "Tema 10 · Métrica ciclomática de McCabe",
+"page": 50
+},
+{
+"id": "t10-14",
+"w": 10,
+"topic": "TRIANGLE",
+"type": "input",
+"pts": 4,
+"q": "El grafo de rutas DD de TRIANGLE tiene 20 aristas y 17 nodos. ¿Cuánto vale V(G)?",
+"answer": [
+"5"
+],
+"numeric": true,
+"placeholder": "Escribe un número",
+"explain": "20 − 17 + 2 = 5.",
+"src": "Tema 10 · Cálculo sobre el grafo de rutas DD",
+"page": 51
+},
+{
+"id": "t10-15",
+"w": 10,
+"topic": "TRIANGLE",
+"type": "mc",
+"pts": 4,
+"q": "V(G) de TRIANGLE es 5, pero solo hay 4 casos de prueba. ¿Por qué?",
+"options": [
+"Porque uno de los caminos es infactible",
+"Porque V(G) se calculó mal",
+"Porque un caso cubre dos caminos",
+"Porque los bucles no cuentan"
+],
+"answer": 0,
+"explain": "Ningún triángulo válido puede terminar en «Not a triangle».",
+"src": "Tema 10 · Solución: un caso de prueba por camino factible",
+"page": 57
+},
+{
+"id": "t10-16",
+"w": 10,
+"topic": "TRIANGLE",
+"type": "match",
+"pts": 4,
+"q": "Relaciona cada entrada (a, b, c) con la salida esperada de TRIANGLE.",
+"pairs": [
+[
+"(3, 4, 5)",
+"Scalene"
+],
+[
+"(3, 3, 4)",
+"Isosceles"
+],
+[
+"(5, 5, 5)",
+"Equilateral"
+],
+[
+"(1, 2, 4)",
+"Not a triangle"
+]
+],
+"explain": "Un caso de prueba por camino factible.",
+"src": "Tema 10 · Solución: un caso de prueba por camino factible",
+"page": 57
+},
+{
+"id": "t10-17",
+"w": 10,
+"topic": "Ejemplo",
+"type": "input",
+"pts": 4,
+"q": "La función del descuento tiene 7 aristas y 6 nodos. ¿Cuántos caminos independientes tiene?",
+"answer": [
+"3"
+],
+"numeric": true,
+"placeholder": "Escribe un número",
+"explain": "7 − 6 + 2 = 3, y también 2 decisiones + 1.",
+"src": "Tema 10 · Ejemplo adicional: Tres formas de calcular V(G)",
+"page": 52
+},
+{
+"id": "t10-18",
+"w": 10,
+"topic": "Ejemplo",
+"type": "tf",
+"pts": 4,
+"q": "En la función del descuento, el caso (150, VIP) es obligatorio para cubrir los caminos independientes.",
+"answer": false,
+"explain": "Es un camino válido, pero no aporta ninguna arista nueva: V(G) es el mínimo, no el máximo.",
+"src": "Tema 10 · Ejemplo adicional: Los casos de prueba del ejemplo",
+"page": 55
+},
+{
+"id": "t10-19",
+"w": 10,
+"topic": "Ejercicios",
+"type": "input",
+"pts": 4,
+"q": "Un grafo tiene 10 aristas y 7 nodos, con un bucle. ¿Cuánto vale V(G)?",
+"answer": [
+"5"
+],
+"numeric": true,
+"placeholder": "Escribe un número",
+"explain": "10 − 7 + 2 = 5.",
+"src": "Tema 10 · Ejercicio: calcula la métrica de McCabe",
+"page": 59
+},
+{
+"id": "t10-20",
+"w": 10,
+"topic": "Derivación",
+"type": "order",
+"pts": 3,
+"q": "Ordena los pasos para derivar casos de prueba de camino.",
+"items": [
+"Construir el grafo de rutas DD",
+"Calcular V(G)",
+"Generar un caso por camino independiente factible"
+],
+"explain": "Grafo, métrica y casos.",
+"src": "Tema 10 · Derivación de casos de prueba en tres pasos",
+"page": 54
+},
+{
+"id": "t11-01",
+"w": 11,
+"topic": "Concepto",
+"type": "mc",
+"pts": 3,
+"q": "¿En qué se centran las pruebas de flujo de datos?",
+"options": [
+"En las variables: siguen la vida de cada una, de su definición a sus usos",
+"En las decisiones del programa",
+"En la interfaz de usuario",
+"En el rendimiento"
+],
+"answer": 0,
+"explain": "Buscan ejecutar subrutas desde donde se define cada variable hasta donde se usa.",
+"src": "Tema 11 · Pruebas de flujo de datos: uso",
+"page": 67
+},
+{
+"id": "t11-02",
+"w": 11,
+"topic": "Terminología",
+"type": "tf",
+"pts": 3,
+"q": "La declaración de una variable (por ejemplo, float D) es una definición.",
+"answer": false,
+"explain": "Las declaraciones indican el tipo, pero no asignan valor ni lo usan: no son definición ni uso.",
+"src": "Tema 11 · Terminología: definición y uso de una variable",
+"page": 69
+},
+{
+"id": "t11-03",
+"w": 11,
+"topic": "Definiciones",
+"type": "multi",
+"pts": 3,
+"q": "¿Cuáles son definiciones de una variable? Marca todas.",
+"options": [
+"Una sentencia de entrada (input)",
+"Una asignación",
+"Una llamada a procedimiento que le da valor",
+"Una condición de un if"
+],
+"answer": [
+0,
+1,
+2
+],
+"explain": "La condición de un if es un uso p.",
+"src": "Tema 11 · Terminología: definiciones",
+"page": 72
+},
+{
+"id": "t11-04",
+"w": 11,
+"topic": "Tipos de uso",
+"type": "match",
+"pts": 4,
+"q": "Clasifica cada ocurrencia.",
+"pairs": [
+[
+"D en «if D < 0.0»",
+"Uso p"
+],
+[
+"B en «D = B*B - 4*A*C»",
+"Uso c"
+],
+[
+"x1 en «x1 = (-B + sqrt(D)) / (2.0*A)»",
+"Definición"
+]
+],
+"explain": "Uso p: en un predicado. Uso c: en el lado derecho o en una salida.",
+"extra": [
+"Declaración"
+],
+"src": "Tema 11 · Terminología: tipos de uso y du-path",
+"page": 70
+},
+{
+"id": "t11-05",
+"w": 11,
+"topic": "Tipos de uso",
+"type": "mc",
+"pts": 3,
+"q": "En while (i < n), ¿qué tipo de uso tienen i y n?",
+"options": [
+"Uso p",
+"Uso c",
+"Definición",
+"Ninguno"
+],
+"answer": 0,
+"explain": "Están en la condición de una decisión.",
+"src": "Tema 11 · Terminología: tipos de uso y du-path",
+"page": 70
+},
+{
+"id": "t11-06",
+"w": 11,
+"topic": "Tipos de uso",
+"type": "mc",
+"pts": 3,
+"q": "En total = precio * cantidad, ¿qué tipo de ocurrencia es «precio»?",
+"options": [
+"Uso c",
+"Uso p",
+"Definición",
+"Declaración"
+],
+"answer": 0,
+"explain": "Está en el lado derecho de una asignación.",
+"src": "Tema 11 · Terminología: tipos de uso y du-path",
+"page": 70
+},
+{
+"id": "t11-07",
+"w": 11,
+"topic": "du-path",
+"type": "mc",
+"pts": 3,
+"q": "¿Qué es un du-path?",
+"options": [
+"Una subruta desde la definición de una variable hasta su uso",
+"Un camino independiente del grafo",
+"Una ruta de decisión a decisión",
+"La secuencia de módulos y mensajes"
+],
+"answer": 0,
+"explain": "Ruta definición-uso.",
+"src": "Tema 11 · Terminología: tipos de uso y du-path",
+"page": 70
+},
+{
+"id": "t11-08",
+"w": 11,
+"topic": "Pasos",
+"type": "order",
+"pts": 4,
+"q": "Ordena los pasos de las pruebas de flujo de datos.",
+"items": [
+"Numerar las líneas",
+"Enumerar las variables",
+"Clasificar las ocurrencias",
+"Identificar los pares du",
+"Definir los casos según la cobertura"
+],
+"explain": "Del código numerado a los casos de prueba.",
+"src": "Tema 11 · Pruebas de flujo de datos: pasos clave",
+"page": 77
+},
+{
+"id": "t11-09",
+"w": 11,
+"topic": "Pares du",
+"type": "mc",
+"pts": 4,
+"q": "¿Por qué x1 y x2 no forman pares du en SolveQuadratic?",
+"options": [
+"Porque se definen pero nunca se usan dentro del programa: son la salida",
+"Porque no se declaran",
+"Porque son usos p",
+"Porque están en un bucle"
+],
+"answer": 0,
+"explain": "Sin un uso posterior, no hay par definición-uso.",
+"src": "Tema 11 · Paso 4: identificar los pares du y su uso (p- o c-)",
+"page": 82
+},
+{
+"id": "t11-10",
+"w": 11,
+"topic": "Pares du",
+"type": "input",
+"pts": 4,
+"q": "En SolveQuadratic, ¿cuántos pares du tiene la variable D (5→6, 5→11, 5→12)?",
+"answer": [
+"3"
+],
+"numeric": true,
+"placeholder": "Escribe un número",
+"explain": "Uno con uso p (línea 6) y dos con uso c (líneas 11 y 12).",
+"src": "Tema 11 · Paso 4: identificar los pares du y su uso (p- o c-)",
+"page": 82
+},
+{
+"id": "t11-11",
+"w": 11,
+"topic": "Criterios",
+"type": "match",
+"pts": 4,
+"q": "Relaciona cada criterio con lo que exige.",
+"pairs": [
+[
+"Todas las definiciones",
+"Cada definición llega a algún uso"
+],
+[
+"Todos los usos c",
+"Cada definición llega a cada uso c"
+],
+[
+"Todos los usos p",
+"Cada definición llega a cada uso p"
+],
+[
+"Todos los caminos du",
+"Cada subruta simple de cada definición a cada uso"
+]
+],
+"explain": "Todos los caminos du es el criterio más exigente.",
+"src": "Tema 11 · Paso 5: otros criterios de cobertura",
+"page": 94
+},
+{
+"id": "t11-12",
+"w": 11,
+"topic": "Todas las definiciones",
+"type": "input",
+"pts": 3,
+"q": "Con el criterio «todas las definiciones», ¿cuántos casos necesita la variable A, definida en la línea 4?",
+"answer": [
+"1"
+],
+"numeric": true,
+"placeholder": "Escribe un número",
+"explain": "Basta con algún uso de su definición.",
+"src": "Tema 11 · Prueba de todas las definiciones: variable A",
+"page": 86
+},
+{
+"id": "t11-13",
+"w": 11,
+"topic": "Todas las definiciones",
+"type": "input",
+"pts": 4,
+"q": "is_complex se define en la línea 7 (then) y en la 8 (else). ¿Cuántos casos pide «todas las definiciones»?",
+"answer": [
+"2"
+],
+"numeric": true,
+"placeholder": "Escribe un número",
+"explain": "Cada definición necesita su propia subruta hasta el uso p de la línea 10.",
+"src": "Tema 11 · Prueba de todas las definiciones: variable is_complex",
+"page": 87
+},
+{
+"id": "t11-14",
+"w": 11,
+"topic": "Todos los usos c",
+"type": "input",
+"pts": 4,
+"q": "La variable A tiene usos c en las líneas 5, 11 y 12. ¿Cuántos casos pide «todos los usos c»?",
+"answer": [
+"3"
+],
+"numeric": true,
+"placeholder": "Escribe un número",
+"explain": "Uno por cada uso c.",
+"src": "Tema 11 · Prueba de todos los usos c: variable A",
+"page": 92
+},
+{
+"id": "t11-15",
+"w": 11,
+"topic": "Agrupación",
+"type": "input",
+"pts": 4,
+"q": "Los casos de «todas las definiciones» de SolveQuadratic eran 6. ¿A cuántos se reducen al agrupar A, B y C?",
+"answer": [
+"4"
+],
+"numeric": true,
+"placeholder": "Escribe un número",
+"explain": "A, B y C comparten el par du 4→5, la misma subruta y las mismas entradas.",
+"src": "Tema 11 · Casos de prueba de todas las definiciones",
+"page": 89
+},
+{
+"id": "t11-16",
+"w": 11,
+"topic": "Casos",
+"type": "tf",
+"pts": 3,
+"q": "Los valores de A, B y C de los casos de prueba son solo muestras: sirve cualquier combinación que recorra la subruta.",
+"answer": true,
+"explain": "Por ejemplo, (1, 1, 1) para la rama then y (1, 2, 1) para la else.",
+"src": "Tema 11 · Casos de prueba de todas las definiciones",
+"page": 88
+},
+{
+"id": "t11-17",
+"w": 11,
+"topic": "Ejemplo",
+"type": "match",
+"pts": 4,
+"q": "En el programa del precio, ¿qué ocurre en cada línea?",
+"pairs": [
+[
+"2: subtotal = precio * cantidad",
+"Define subtotal; uso c de precio y cantidad"
+],
+[
+"3: if subtotal > 100",
+"Uso p de subtotal"
+],
+[
+"7: total = subtotal - desc",
+"Define total; uso c de subtotal y desc"
+]
+],
+"explain": "La línea 5 (else) no define ni usa nada.",
+"src": "Tema 11 · Ejemplo adicional: Practica: clasifica cada ocurrencia",
+"page": 83
+},
+{
+"id": "t11-18",
+"w": 11,
+"topic": "Ejemplo",
+"type": "input",
+"pts": 4,
+"q": "En el programa del precio, ¿cuántos casos bastan para cubrir todas las definiciones y todos los usos c?",
+"answer": [
+"2"
+],
+"numeric": true,
+"placeholder": "Escribe un número",
+"explain": "Uno por cada rama: desc tiene dos definiciones (líneas 4 y 6).",
+"src": "Tema 11 · Ejemplo adicional: Practica: pares du y casos de prueba",
+"page": 96
+},
+{
+"id": "t11-19",
+"w": 11,
+"topic": "Práctica",
+"type": "mc",
+"pts": 3,
+"q": "¿Quién suele definir los casos de prueba de flujo de datos?",
+"options": [
+"Un tester, con ayuda de herramientas",
+"El compilador automáticamente",
+"El cliente",
+"Nadie: se generan solos"
+],
+"answer": 0,
+"explain": "Existen herramientas de apoyo, pero los casos los define un tester.",
+"src": "Tema 11 · Pruebas de flujo de datos en la práctica",
+"page": 97
+},
+{
+"id": "t11-20",
+"w": 11,
+"topic": "Ejemplo",
+"type": "tf",
+"pts": 4,
+"q": "Una prueba que ejecuta el 100 % de las sentencias garantiza cubrir todos los pares du.",
+"answer": false,
+"explain": "El ejemplo de la tasa lo muestra: con cliente VIP se ejecutan todas las líneas, pero el par 1→4 nunca se prueba.",
+"src": "Tema 11 · Ejemplo adicional: Practica: pares du y casos de prueba",
+"page": 96
+},
+{
+"id": "t12-01",
+"w": 12,
+"topic": "Criterios de parada",
+"type": "tf",
+"pts": 3,
+"q": "Según Beizer, existe un criterio único y racional para detener las pruebas.",
+"answer": false,
+"explain": "No existe; el peso de cada criterio depende del producto, el entorno, la cultura y la actitud ante el riesgo.",
+"src": "Tema 12 · No existe un único criterio para detenerse",
+"page": 102
+},
+{
+"id": "t12-02",
+"w": 12,
+"topic": "Criterios de parada",
+"type": "mc",
+"pts": 3,
+"q": "¿Cuáles son los criterios de parada más comunes en la práctica, pero los menos objetivos?",
+"options": [
+"Se acaba el tiempo o se acaban los recursos",
+"Se alcanza la cobertura obligatoria",
+"Seguir probando no revela fallos",
+"Se llega a rendimientos decrecientes"
+],
+"answer": 0,
+"explain": "Aparecen en rojo en la diapositiva.",
+"src": "Tema 12 · ¿Cuándo detener las pruebas? Respuestas posibles",
+"page": 103
+},
+{
+"id": "t12-03",
+"w": 12,
+"topic": "Bases",
+"type": "match",
+"pts": 3,
+"q": "Relaciona cada concepto con su definición.",
+"pairs": [
+[
+"Esfuerzo",
+"Cuánto trabajo cuesta diseñar y ejecutar los casos"
+],
+[
+"Eficiencia",
+"Hacer las cosas bien, con la menor pérdida de tiempo"
+],
+[
+"Eficacia",
+"Hacer las cosas correctas: encontrar defectos"
+]
+],
+"explain": "Los criterios de parada se apoyan en estas tres métricas.",
+"src": "Tema 12 · ¿En qué se basan los criterios de parada?",
+"page": 104
+},
+{
+"id": "t12-04",
+"w": 12,
+"topic": "Eficiencia",
+"type": "match",
+"pts": 3,
+"q": "Relaciona cada extremo con su efecto.",
+"pairs": [
+[
+"Lagunas",
+"Funcionalidad sin probar: los defectos llegan a producción"
+],
+[
+"Redundancia",
+"Pruebas repetidas: se pierde tiempo y esfuerzo"
+]
+],
+"explain": "El equilibrio se decide con un análisis de riesgos.",
+"src": "Tema 12 · Eficiencia: entre lagunas y redundancia",
+"page": 108
+},
+{
+"id": "t12-05",
+"w": 12,
+"topic": "Eficiencia",
+"type": "tf",
+"pts": 3,
+"q": "En componentes de alto riesgo se justifica acercarse al lado de la redundancia.",
+"answer": true,
+"explain": "Acepta la redundancia como un costo necesario.",
+"src": "Tema 12 · Eficiencia: entre lagunas y redundancia",
+"page": 108
+},
+{
+"id": "t12-06",
+"w": 12,
+"topic": "Eficiencia",
+"type": "mc",
+"pts": 3,
+"q": "¿Por qué es más difícil detectar lagunas que redundancia?",
+"options": [
+"Porque lo que no se probó no deja rastro",
+"Porque las lagunas solo existen en pruebas estructurales",
+"Porque las herramientas no miden cobertura",
+"Porque las lagunas son más pequeñas"
+],
+"answer": 0,
+"explain": "Hay que contrastar con requisitos y diseño.",
+"src": "Tema 12 · Cómo estimar la redundancia en la práctica",
+"page": 109
+},
+{
+"id": "t12-07",
+"w": 12,
+"topic": "Eficacia",
+"type": "mc",
+"pts": 3,
+"q": "¿Por qué no se puede aplicar la fórmula teórica N / (N + S)?",
+"options": [
+"Porque S, los defectos no encontrados, es imposible de conocer",
+"Porque N siempre es cero",
+"Porque solo aplica a pruebas funcionales",
+"Porque da valores negativos"
+],
+"answer": 0,
+"explain": "Por eso se usa Ŝ: los defectos encontrados después.",
+"src": "Tema 12 · Eficacia: la fórmula teórica",
+"page": 112
+},
+{
+"id": "t12-08",
+"w": 12,
+"topic": "DRE",
+"type": "input",
+"pts": 4,
+"q": "Las pruebas encontraron 90 defectos y en producción aparecieron 10 más. ¿Cuál es el DRE?",
+"answer": [
+"90"
+],
+"numeric": true,
+"placeholder": "%",
+"explain": "90 / (90 + 10) = 90 %.",
+"src": "Tema 12 · Eficacia: la fórmula práctica (DRE)",
+"page": 113
+},
+{
+"id": "t12-09",
+"w": 12,
+"topic": "DRE",
+"type": "input",
+"pts": 4,
+"q": "Las pruebas unitarias encontraron 45 defectos y 5 se escaparon a integración. ¿Cuál es el DRE de las unitarias?",
+"answer": [
+"90"
+],
+"numeric": true,
+"placeholder": "%",
+"explain": "45 / 50 = 90 %.",
+"src": "Tema 12 · Ejemplo adicional: Calculemos el DRE",
+"page": 114
+},
+{
+"id": "t12-10",
+"w": 12,
+"topic": "DRE",
+"type": "input",
+"pts": 4,
+"q": "170 defectos antes de lanzar y 30 en el primer año. ¿Cuál es el DRE?",
+"answer": [
+"85"
+],
+"numeric": true,
+"placeholder": "%",
+"explain": "170 / 200 = 85 %, el rendimiento típico.",
+"src": "Tema 12 · Ejemplo adicional: Calculemos el DRE",
+"page": 114
+},
+{
+"id": "t12-11",
+"w": 12,
+"topic": "Métricas de eficacia",
+"type": "match",
+"pts": 3,
+"q": "Relaciona cada categoría con un ejemplo.",
+"pairs": [
+[
+"Satisfacción del cliente",
+"Llamadas a la mesa de ayuda"
+],
+[
+"Defectos",
+"Severidad y densidad"
+],
+[
+"Cobertura",
+"Requisitos, diseño y código"
+]
+],
+"explain": "Sin reportes de usuarios, estas métricas no sirven.",
+"src": "Tema 12 · Categorías de métricas de eficacia",
+"page": 115
+},
+{
+"id": "t12-12",
+"w": 12,
+"topic": "Cobertura",
+"type": "tf",
+"pts": 3,
+"q": "La cobertura de código mide la eficacia de las pruebas.",
+"answer": false,
+"explain": "Ejecutar una línea no significa haber verificado que su resultado sea correcto.",
+"src": "Tema 12 · Métricas de cobertura",
+"page": 116
+},
+{
+"id": "t12-13",
+"w": 12,
+"topic": "Cobertura",
+"type": "input",
+"pts": 4,
+"q": "Con una sola prueba, tarifa(8), ¿qué porcentaje de cobertura de ramas tiene la función tarifa?",
+"answer": [
+"50"
+],
+"numeric": true,
+"placeholder": "%",
+"explain": "El if solo tomó la salida «verdadero»: 1 de 2 ramas.",
+"src": "Tema 12 · Ejemplo adicional: Sentencias vs. ramas",
+"page": 117
+},
+{
+"id": "t12-14",
+"w": 12,
+"topic": "Mutación",
+"type": "mc",
+"pts": 4,
+"q": "En una prueba de mutación, ¿qué indica un mutante que sobrevive?",
+"options": [
+"Que falta un caso de prueba",
+"Que la prueba es eficaz",
+"Que el código original tiene un error",
+"Que la herramienta falló"
+],
+"answer": 0,
+"explain": "Ninguna prueba distinguió el mutante del original.",
+"src": "Tema 12 · Un paso más: pruebas de mutación",
+"page": 119
+},
+{
+"id": "t12-15",
+"w": 12,
+"topic": "Mutación",
+"type": "input",
+"pts": 4,
+"q": "Se generan 24 mutantes y las pruebas eliminan 18. ¿Cuál es el puntaje de mutación?",
+"answer": [
+"75"
+],
+"numeric": true,
+"placeholder": "%",
+"explain": "18 / 24 = 75 %.",
+"src": "Tema 12 · Un paso más: pruebas de mutación",
+"page": 119
+},
+{
+"id": "t12-16",
+"w": 12,
+"topic": "Herramientas",
+"type": "match",
+"pts": 3,
+"q": "Relaciona cada herramienta de mutación con su lenguaje.",
+"pairs": [
+[
+"PIT",
+"Java"
+],
+[
+"mutmut",
+"Python"
+],
+[
+"Infection",
+"PHP"
+],
+[
+"Stryker",
+"JavaScript y .NET"
+]
+],
+"explain": "Siembran errores a propósito.",
+"src": "Tema 12 · Un paso más: pruebas de mutación",
+"page": 119
+},
+{
+"id": "t12-17",
+"w": 12,
+"topic": "Costes",
+"type": "mc",
+"pts": 3,
+"q": "¿Qué es el punto de rendimientos decrecientes?",
+"options": [
+"Donde cada defecto nuevo cuesta más de lo que aporta encontrarlo",
+"El inicio del proyecto",
+"El momento con más defectos",
+"Cuando la cobertura llega al 100 %"
+],
+"answer": 0,
+"explain": "Es donde se cruzan las curvas de defectos nuevos y costo.",
+"src": "Tema 12 · Factores de esfuerzo y tiempo",
+"page": 122
+},
+{
+"id": "t12-18",
+"w": 12,
+"topic": "Pareto",
+"type": "mc",
+"pts": 3,
+"q": "¿Qué dice el principio de Pareto aplicado a defectos?",
+"options": [
+"Cerca del 80 % de los efectos proviene del 20 % de las causas",
+"El 50 % de los defectos se encuentra en producción",
+"Todos los tipos de defecto son igual de frecuentes",
+"El 20 % de las pruebas encuentra el 20 % de los defectos"
+],
+"answer": 0,
+"explain": "Sirve para decidir dónde concentrar el esfuerzo.",
+"src": "Tema 12 · Análisis de Pareto de defectos",
+"page": 123
+},
+{
+"id": "t12-19",
+"w": 12,
+"topic": "Cobertura",
+"type": "input",
+"pts": 3,
+"q": "Tres ejecuciones cubren las sentencias A, B, C y E, pero nunca la D. ¿Qué porcentaje de sentencias cubren juntas?",
+"answer": [
+"80"
+],
+"numeric": true,
+"placeholder": "%",
+"explain": "4 de 5 = 80 %.",
+"src": "Tema 12 · Documentar la cobertura: código",
+"page": 125
+},
+{
+"id": "t12-20",
+"w": 12,
+"topic": "Funcional vs. estructural",
+"type": "mc",
+"pts": 4,
+"q": "El código dice a = 2 * b, pero debería ser a = b * b. ¿Qué valor de b detecta el error?",
+"options": [
+"b = 3",
+"b = 2",
+"b = 0",
+"Ninguno"
+],
+"answer": 0,
+"explain": "Con b = 3: 6 frente a 9. Con 0 o 2 ambas expresiones coinciden.",
+"src": "Tema 12 · Ejemplo: respuesta correcta, código incorrecto",
+"page": 131
+},
+{
+"id": "t13-01",
+"w": 13,
+"topic": "Modelo en V",
+"type": "match",
+"pts": 3,
+"q": "Relaciona cada etapa del desarrollo con su nivel de prueba.",
+"pairs": [
+[
+"Requisitos",
+"Aceptación"
+],
+[
+"Diseño de alto nivel",
+"Sistema"
+],
+[
+"Diseño detallado",
+"Integración"
+],
+[
+"Codificación",
+"Unitarias"
+]
+],
+"explain": "Abajo, más estructurales; arriba, más funcionales.",
+"src": "Tema 13 · El modelo en V",
+"page": 136
+},
+{
+"id": "t13-02",
+"w": 13,
+"topic": "Entorno unitario",
+"type": "match",
+"pts": 3,
+"q": "Relaciona cada elemento del entorno de pruebas unitarias con su función.",
+"pairs": [
+[
+"Controlador (driver)",
+"Invoca al módulo bajo prueba"
+],
+[
+"Stub",
+"Sustituye a los módulos que el módulo llama"
+]
+],
+"explain": "Son software que se codifica pero no se entrega con el producto.",
+"src": "Tema 13 · Entorno de pruebas unitarias",
+"page": 139
+},
+{
+"id": "t13-03",
+"w": 13,
+"topic": "Dobles de prueba",
+"type": "match",
+"pts": 4,
+"q": "Relaciona cada doble de prueba con su descripción.",
+"pairs": [
+[
+"Stub",
+"Devuelve respuestas predefinidas"
+],
+[
+"Mock",
+"Además verifica las llamadas esperadas"
+],
+[
+"Fake",
+"Implementación simplificada, como una BD en memoria"
+],
+[
+"Spy",
+"Envuelve un objeto real y registra su uso"
+]
+],
+"explain": "Los cuatro sustituyen dependencias.",
+"src": "Tema 13 · Dobles de prueba: el stub en la práctica actual",
+"page": 140
+},
+{
+"id": "t13-04",
+"w": 13,
+"topic": "Dobles de prueba",
+"type": "mc",
+"pts": 3,
+"q": "¿Qué hace un mock que no hace un stub?",
+"options": [
+"Verifica las llamadas: cuántas veces y con qué argumentos",
+"Devuelve respuestas fijas",
+"Ejecuta el código real",
+"Se entrega con el producto"
+],
+"answer": 0,
+"explain": "assert_called_once_with comprueba la interacción.",
+"src": "Tema 13 · Ejemplo adicional: Stub vs. mock en código",
+"page": 141
+},
+{
+"id": "t13-05",
+"w": 13,
+"topic": "Prioridad",
+"type": "mc",
+"pts": 3,
+"q": "Si el tiempo es limitado, ¿qué módulos se prueban unitariamente primero?",
+"options": [
+"Los críticos y los de mayor complejidad ciclomática",
+"Los más pequeños",
+"Los que tienen menos dependencias",
+"Los últimos que se escribieron"
+],
+"answer": 0,
+"explain": "A mayor V(G), mayor probabilidad de defectos.",
+"src": "Tema 13 · ¿Qué unidades probar primero?",
+"page": 142
+},
+{
+"id": "t13-06",
+"w": 13,
+"topic": "Mars Climate Orbiter",
+"type": "mc",
+"pts": 3,
+"q": "¿Qué causó la pérdida del Mars Climate Orbiter?",
+"options": [
+"Un error de interfaz: libras-fuerza·s frente a newton·s",
+"Un fallo de hardware",
+"Un desbordamiento de memoria",
+"Un error en las pruebas unitarias"
+],
+"answer": 0,
+"explain": "Cada módulo funcionaba por separado; el fallo estaba en los datos que pasaban de uno a otro.",
+"src": "Tema 13 · Caso real: Mars Climate Orbiter (1999)",
+"page": 144
+},
+{
+"id": "t13-07",
+"w": 13,
+"topic": "Estrategias",
+"type": "tf",
+"pts": 3,
+"q": "Todas las estrategias de integración asumen que los módulos ya pasaron sus pruebas unitarias.",
+"answer": true,
+"explain": "Es el requisito común.",
+"src": "Tema 13 · Estrategias de pruebas de integración",
+"page": 147
+},
+{
+"id": "t13-08",
+"w": 13,
+"topic": "Big Bang",
+"type": "mc",
+"pts": 3,
+"q": "¿Cuál es la principal desventaja de la integración Big Bang?",
+"options": [
+"Es difícil localizar dónde ocurrió un error",
+"Necesita muchos stubs",
+"Necesita muchos controladores",
+"Es muy lenta de configurar"
+],
+"answer": 0,
+"explain": "Las fallas de interfaz aparecen juntas y se enmascaran. Solo es razonable en sistemas muy pequeños.",
+"src": "Tema 13 · Integración Big Bang",
+"page": 148
+},
+{
+"id": "t13-09",
+"w": 13,
+"topic": "Descendente vs. ascendente",
+"type": "match",
+"pts": 4,
+"q": "Relaciona cada estrategia con el código auxiliar que necesita.",
+"pairs": [
+[
+"Descendente",
+"Stubs"
+],
+[
+"Ascendente",
+"Controladores (drivers)"
+]
+],
+"explain": "La descendente empieza en la raíz; la ascendente, en las hojas.",
+"extra": [
+"Ninguno"
+],
+"src": "Tema 13 · Descendente vs. ascendente",
+"page": 151
+},
+{
+"id": "t13-10",
+"w": 13,
+"topic": "Descendente vs. ascendente",
+"type": "mc",
+"pts": 3,
+"q": "¿Cómo se llama combinar descendente en los niveles superiores y ascendente en los inferiores?",
+"options": [
+"Integración sándwich",
+"Integración Big Bang",
+"Integración por vecindario",
+"Integración continua"
+],
+"answer": 0,
+"explain": "Es lo más habitual en la práctica.",
+"src": "Tema 13 · Descendente vs. ascendente",
+"page": 151
+},
+{
+"id": "t13-11",
+"w": 13,
+"topic": "Incremental",
+"type": "multi",
+"pts": 4,
+"q": "Al agregar cada módulo en la integración incremental, ¿qué se comprueba?",
+"options": [
+"Que el nuevo módulo funciona solo",
+"Que cumple su función conectado a los demás",
+"Que agregarlo no rompió nada",
+"Que su V(G) sea menor que 10"
+],
+"answer": [
+0,
+1,
+2
+],
+"explain": "El conjunto de pruebas de regresión (RTS) crece con cada módulo.",
+"src": "Tema 13 · Integración incremental con pruebas de regresión",
+"page": 152
+},
+{
+"id": "t13-12",
+"w": 13,
+"topic": "Integración continua",
+"type": "mc",
+"pts": 3,
+"q": "¿Qué hace el pipeline de integración continua si un cambio rompe el RTS?",
+"options": [
+"Lo bloquea antes de llegar a producción",
+"Lo despliega igual",
+"Borra las pruebas que fallan",
+"Lo integra al final del mes"
+],
+"answer": 0,
+"explain": "Es la integración incremental llevada al extremo.",
+"src": "Tema 13 · Integración continua: cómo se integra hoy",
+"page": 155
+},
+{
+"id": "t13-13",
+"w": 13,
+"topic": "Integración continua",
+"type": "order",
+"pts": 3,
+"q": "Ordena las etapas del pipeline de integración continua.",
+"items": [
+"Commit",
+"Build",
+"Pruebas unitarias",
+"Pruebas de integración",
+"Pruebas de contrato"
+],
+"explain": "Cada cambio se integra y prueba automáticamente.",
+"src": "Tema 13 · Integración continua: cómo se integra hoy",
+"page": 155
+},
+{
+"id": "t13-14",
+"w": 13,
+"topic": "Por pares",
+"type": "tf",
+"pts": 3,
+"q": "En la integración por pares cada arista del grafo de llamadas es una sesión de integración.",
+"answer": true,
+"explain": "Calendario: 19 aristas → 19 sesiones.",
+"src": "Tema 13 · Integración por pares",
+"page": 160
+},
+{
+"id": "t13-15",
+"w": 13,
+"topic": "Por vecindario",
+"type": "input",
+"pts": 4,
+"q": "Un grafo de llamadas tiene 12 nodos y 7 sumideros. ¿Cuántas sesiones por vecindario?",
+"answer": [
+"5"
+],
+"numeric": true,
+"placeholder": "Escribe un número",
+"explain": "12 − 7 = 5.",
+"src": "Tema 13 · Integración por vecindario",
+"page": 161
+},
+{
+"id": "t13-16",
+"w": 13,
+"topic": "Por vecindario",
+"type": "input",
+"pts": 4,
+"q": "En el programa Calendario hay 15 nodos y 2 sumideros. ¿Cuántos vecindarios hay?",
+"answer": [
+"13"
+],
+"numeric": true,
+"placeholder": "Escribe un número",
+"explain": "15 − 2 = 13, frente a 19 sesiones por pares.",
+"src": "Tema 13 · ¿Cuántos vecindarios hay?",
+"page": 163
+},
+{
+"id": "t13-17",
+"w": 13,
+"topic": "Ejemplo",
+"type": "input",
+"pts": 4,
+"q": "En el grafo del ejemplo (A→B, A→C, B→D, B→E, C→E, C→F, C→G), ¿cuántas sesiones por pares hay?",
+"answer": [
+"7"
+],
+"numeric": true,
+"placeholder": "Escribe un número",
+"explain": "Una por arista.",
+"src": "Tema 13 · Ejemplo adicional: Practica: pares y vecindarios",
+"page": 164
+},
+{
+"id": "t13-18",
+"w": 13,
+"topic": "Rutas MM",
+"type": "match",
+"pts": 4,
+"q": "Relaciona cada término de las rutas MM con su definición.",
+"pairs": [
+[
+"Mensaje",
+"Mecanismo con el que una unidad transfiere el control a otra"
+],
+[
+"Nodo fuente",
+"Donde empieza o se reanuda la ejecución de un módulo"
+],
+[
+"Nodo sumidero",
+"Donde termina la ejecución o se envía un mensaje"
+]
+],
+"explain": "Una ruta MM intercala rutas de módulos y mensajes.",
+"src": "Tema 13 · Integración basada en rutas: rutas MM",
+"page": 166
+},
+{
+"id": "t13-19",
+"w": 13,
+"topic": "Rutas MM",
+"type": "mc",
+"pts": 3,
+"q": "¿Cuál es la ventaja y la desventaja de la integración basada en rutas?",
+"options": [
+"No necesita stubs ni controladores, pero identificar las rutas cuesta más",
+"Es la más rápida, pero necesita muchos stubs",
+"No necesita pruebas unitarias, pero es caótica",
+"Es automática, pero solo sirve en Java"
+],
+"answer": 0,
+"explain": "Combina méritos funcionales y estructurales.",
+"src": "Tema 13 · Pruebas de integración basadas en rutas",
+"page": 171
+},
+{
+"id": "t13-20",
+"w": 13,
+"topic": "Interfaces",
+"type": "multi",
+"pts": 3,
+"q": "Antes de probar la integración, ¿qué se debe verificar de las interfaces?",
+"options": [
+"Número y orden de los parámetros",
+"Tipo y formato de datos",
+"Unidades y significado",
+"El nombre del programador"
+],
+"answer": [
+0,
+1,
+2
+],
+"explain": "También si son obligatorios u opcionales y su longitud.",
+"src": "Tema 13 · Antes de la prueba: verificar las interfaces",
+"page": 174
+},
+{
+"id": "t14-01",
+"w": 14,
+"topic": "Gestión",
+"type": "order",
+"pts": 3,
+"q": "Ordena las cuatro etapas de la gestión de pruebas.",
+"items": [
+"Política",
+"Plan",
+"Prueba",
+"Monitoreo y control"
+],
+"explain": "Es un ciclo: el monitoreo retroalimenta el plan.",
+"src": "Tema 14 · Las cuatro etapas de la gestión de pruebas",
+"page": 182
+},
+{
+"id": "t14-02",
+"w": 14,
+"topic": "Proceso",
+"type": "mc",
+"pts": 3,
+"q": "Según Glenford Myers, ¿qué es probar?",
+"options": [
+"Ejecutar un programa con la intención de encontrar errores",
+"Demostrar que el programa no tiene errores",
+"Revisar el código sin ejecutarlo",
+"Medir el rendimiento"
+],
+"answer": 0,
+"explain": "Las pruebas buscan errores; no pretenden demostrar que no existen.",
+"src": "Tema 14 · El proceso de pruebas",
+"page": 179
+},
+{
+"id": "t14-03",
+"w": 14,
+"topic": "IEEE 829",
+"type": "match",
+"pts": 4,
+"q": "Relaciona cada etapa con su documento IEEE 829.",
+"pairs": [
+[
+"Política",
+"Política de pruebas"
+],
+[
+"Plan",
+"Estrategia y plan de pruebas del proyecto"
+],
+[
+"Prueba (ejecución)",
+"Registro e informe de incidentes"
+],
+[
+"Monitoreo",
+"Informe resumen de pruebas"
+]
+],
+"explain": "La prueba se divide en preparación (especificaciones) y ejecución.",
+"src": "Tema 14 · Documentación de pruebas según IEEE 829",
+"page": 183
+},
+{
+"id": "t14-04",
+"w": 14,
+"topic": "Estrategia vs. plan",
+"type": "match",
+"pts": 3,
+"q": "Relaciona cada documento con su nivel.",
+"pairs": [
+[
+"Estrategia de pruebas",
+"Organización: genérica"
+],
+[
+"Plan de pruebas del proyecto",
+"Proyecto: concreta la estrategia"
+]
+],
+"explain": "La estrategia se concreta en el plan.",
+"src": "Tema 14 · Estrategia vs. plan de pruebas del proyecto",
+"page": 186
+},
+{
+"id": "t14-05",
+"w": 14,
+"topic": "Incidentes",
+"type": "multi",
+"pts": 4,
+"q": "¿Qué debe incluir el registro de un incidente? Marca todos.",
+"options": [
+"Resultados esperados y reales",
+"Entorno de prueba",
+"Gravedad y prioridad",
+"Datos para reproducir el fallo",
+"El salario del probador"
+],
+"answer": [
+0,
+1,
+2,
+3
+],
+"explain": "También el software bajo prueba, el probador y el alcance.",
+"src": "Tema 14 · Registro y ciclo de vida de un incidente",
+"page": 191
+},
+{
+"id": "t14-06",
+"w": 14,
+"topic": "Incidentes",
+"type": "order",
+"pts": 3,
+"q": "Ordena el ciclo de vida de un incidente.",
+"items": [
+"Registrar",
+"Rastrear",
+"Resolver",
+"Cerrar",
+"Analizar y mejorar"
+],
+"explain": "IEEE 829 (sec. 9–10) e IEEE 1044.",
+"src": "Tema 14 · Registro y ciclo de vida de un incidente",
+"page": 191
+},
+{
+"id": "t14-07",
+"w": 14,
+"topic": "Incidentes",
+"type": "mc",
+"pts": 3,
+"q": "¿Cuándo surge un incidente?",
+"options": [
+"Cuando el resultado esperado es distinto del resultado real",
+"Cuando se termina una prueba",
+"Cuando se agrega un módulo",
+"Cuando cambia el plan"
+],
+"answer": 0,
+"explain": "Se puede plantear contra la documentación, el código o el sistema bajo prueba.",
+"src": "Tema 14 · Gestión de incidentes",
+"page": 190
+},
+{
+"id": "t14-08",
+"w": 14,
+"topic": "Independencia",
+"type": "mc",
+"pts": 3,
+"q": "¿Qué opción recomienda la clase para realizar las pruebas?",
+"options": [
+"Un equipo de pruebas dedicado y multidisciplinario",
+"Solo los desarrolladores",
+"Solo una organización externa",
+"El cliente final"
+],
+"answer": 0,
+"explain": "Con participación de usuarios y expertos externos.",
+"src": "Tema 14 · ¿Quién realiza las pruebas?",
+"page": 194
+},
+{
+"id": "t14-09",
+"w": 14,
+"topic": "Sistema",
+"type": "tf",
+"pts": 3,
+"q": "Las pruebas del sistema presuponen que ya se hicieron las pruebas unitarias y de integración.",
+"answer": true,
+"explain": "Evalúan el sistema completo e integrado frente a sus requisitos.",
+"src": "Tema 14 · Pruebas del sistema: definición y alcance",
+"page": 197
+},
+{
+"id": "t14-10",
+"w": 14,
+"topic": "Carga vs. estrés",
+"type": "match",
+"pts": 4,
+"q": "Clasifica cada escenario.",
+"pairs": [
+[
+"2 000 usuarios con compras normales, subiendo de a 500",
+"Carga"
+],
+[
+"Quitar memoria hasta que falle, sin perder datos",
+"Estrés"
+],
+[
+"Procesar millones de registros durante meses",
+"Volumen"
+]
+],
+"explain": "La carga es habitual; el estrés busca el punto de ruptura.",
+"extra": [
+"Usabilidad"
+],
+"src": "Tema 14 · Carga vs. estrés",
+"page": 200
+},
+{
+"id": "t14-11",
+"w": 14,
+"topic": "Estrés",
+"type": "tf",
+"pts": 3,
+"q": "En una prueba de estrés, el sistema debe fallar «con decencia»: sin corromper ni perder datos.",
+"answer": true,
+"explain": "Busca el punto de ruptura.",
+"src": "Tema 14 · Carga vs. estrés",
+"page": 200
+},
+{
+"id": "t14-12",
+"w": 14,
+"topic": "Rendimiento",
+"type": "multi",
+"pts": 3,
+"q": "¿Qué miden las pruebas de rendimiento?",
+"options": [
+"Transacciones por segundo",
+"Tiempo de respuesta al usuario",
+"Tiempo por operación",
+"Satisfacción del usuario"
+],
+"answer": [
+0,
+1,
+2
+],
+"explain": "La satisfacción la miden las pruebas de usabilidad.",
+"src": "Tema 14 · Rendimiento y volumen",
+"page": 201
+},
+{
+"id": "t14-13",
+"w": 14,
+"topic": "Seguridad",
+"type": "mc",
+"pts": 3,
+"q": "¿Cuál es el objetivo de las pruebas de seguridad?",
+"options": [
+"Romper la seguridad del sistema",
+"Medir la velocidad",
+"Verificar la instalación",
+"Revisar los manuales"
+],
+"answer": 0,
+"explain": "Por ejemplo, con pruebas de penetración por expertos invitados.",
+"src": "Tema 14 · Seguridad y usabilidad",
+"page": 202
+},
+{
+"id": "t14-14",
+"w": 14,
+"topic": "Tipos de prueba",
+"type": "match",
+"pts": 4,
+"q": "Relaciona cada escenario con su tipo de prueba.",
+"pairs": [
+[
+"Un usuario nuevo compra en menos de 3 minutos",
+"Usabilidad"
+],
+[
+"Se corta la energía y el sistema se restaura",
+"Recuperación"
+],
+[
+"El cliente procesa sus facturas reales antes de firmar",
+"Aceptación"
+],
+[
+"Un experto intenta entrar sin contraseña",
+"Seguridad"
+]
+],
+"explain": "Ejemplo adicional del tema 14.",
+"src": "Tema 14 · Ejemplo adicional: Practica: ¿qué tipo de prueba es?",
+"page": 204
+},
+{
+"id": "t14-15",
+"w": 14,
+"topic": "Máquina de estados",
+"type": "mc",
+"pts": 3,
+"q": "En la máquina de estados del cajero, ¿qué representa cada transición?",
+"options": [
+"Un caso de prueba candidato",
+"Un módulo del sistema",
+"Un requisito no funcional",
+"Un incidente"
+],
+"answer": 0,
+"explain": "Ej.: PIN incorrecto tres veces → pantalla 4 y regreso a «Ingreso de tarjeta».",
+"src": "Tema 14 · Máquina de estados: entrada del PIN",
+"page": 207
+},
+{
+"id": "t14-16",
+"w": 14,
+"topic": "Aceptación",
+"type": "mc",
+"pts": 3,
+"q": "¿Quién realiza las pruebas de aceptación y de qué tipo son?",
+"options": [
+"El cliente; son de caja negra",
+"Los desarrolladores; son de caja blanca",
+"El equipo de integración; son estructurales",
+"Una herramienta automática"
+],
+"answer": 0,
+"explain": "Varios usuarios prueban escenarios reales de negocio antes de aceptar el producto.",
+"src": "Tema 14 · ¿Qué son las pruebas de aceptación?",
+"page": 212
+},
+{
+"id": "t14-17",
+"w": 14,
+"topic": "Aceptación",
+"type": "multi",
+"pts": 3,
+"q": "¿Por qué son necesarias las pruebas de aceptación aunque ya haya pruebas de sistema?",
+"options": [
+"Los requisitos cambian y no siempre se comunican bien",
+"Los desarrolladores interpretan los requisitos a su manera",
+"Algunos errores solo aparecen en el escenario real del usuario",
+"Reemplazan a las pruebas unitarias"
+],
+"answer": [
+0,
+1,
+2
+],
+"explain": "No reemplazan a ningún otro nivel.",
+"src": "Tema 14 · ¿Por qué son necesarias?",
+"page": 213
+},
+{
+"id": "t14-18",
+"w": 14,
+"topic": "Automatización",
+"type": "multi",
+"pts": 3,
+"q": "¿Qué NO pueden hacer las herramientas de automatización?",
+"options": [
+"Inventar las pruebas por ti",
+"Saber cuál es la respuesta correcta",
+"Automatizar tareas repetitivas",
+"Producir métricas"
+],
+"answer": [
+0,
+1
+],
+"explain": "La respuesta correcta la defines tú, en consulta con el usuario.",
+"src": "Tema 14 · Lo que las herramientas pueden y no pueden hacer",
+"page": 218
+},
+{
+"id": "t14-19",
+"w": 14,
+"topic": "Automatización",
+"type": "mc",
+"pts": 4,
+"q": "Un equipo quiere comprar una herramienta pero no tiene casos documentados. ¿Qué debe hacer primero?",
+"options": [
+"Formalizar el proceso manual: casos detallados y un entorno independiente",
+"Comprar la herramienta más cara",
+"Automatizar todo lo que pueda",
+"Desarrollar su propia herramienta"
+],
+"answer": 0,
+"explain": "Primero una estrategia; después la herramienta.",
+"src": "Tema 14 · Primero, un proceso manual formalizado",
+"page": 220
+},
+{
+"id": "t14-20",
+"w": 14,
+"topic": "ISTQB",
+"type": "mc",
+"pts": 3,
+"q": "Según el ISTQB, ¿en qué fases del proceso de prueba está el mayor beneficio de las herramientas?",
+"options": [
+"Análisis y diseño",
+"Implementación y ejecución",
+"Solo en la ejecución",
+"Solo en el informe final"
+],
+"answer": 0,
+"explain": "Lo destaca la diapositiva de clasificación de herramientas.",
+"src": "Tema 14 · Clasificación de herramientas (ISTQB)",
+"page": 221
+}
+]
