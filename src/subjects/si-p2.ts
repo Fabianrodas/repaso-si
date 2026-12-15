@@ -29,7 +29,7 @@ export const SI_P2: Subject = {
     12: "Matriz de confusión, precisión, recall, F1, umbral, ROC y AUC, escalado de características y validación cruzada",
     13: "Árboles de decisión con Iris, Gini, clustering, K-means, parámetros e hiperparámetros, y método del codo",
     14: "K-means en Python y silueta, deep learning, neuronas, funciones de activación, propagación y redes convolucionales",
-    15: "Convolución, mapas de activación, pooling, capa totalmente conectada, stride, TensorFlow, Keras, batch size, épocas y optimizadores",
+    15: "Convolución, mapas de activación, pooling, capa totalmente conectada, stride, TensorFlow, Keras, optimizadores, transfer learning y data augmentation",
   },
   videos: [
     { u: 9, dur: "15:52", seconds: 952 },
@@ -49,12 +49,12 @@ export const SI_P2: Subject = {
     14: "QweJ7y9s7RE",
     15: "kVsAQxX1L-s",
   },
-  slideCount: 286,
+  slideCount: 305,
   unitPages: { 9: 2, 10: 30, 11: 65, 12: 88, 13: 138, 14: 197, 15: 258 },
   slideSrc: (p) => `/media/si-p2/slides/${pad3(p)}.webp`,
   thumbSrc: (p) => `/media/si-p2/thumbs/${pad3(p)}.webp`,
   pdfUrl: "/media/si-p2/pdf/Sistemas-Inteligentes-Weeks-9-15.pdf",
-  pdfSize: "12,1 MB",
+  pdfSize: "12,7 MB",
   questions: raw as unknown as Question[],
   review: {
     title: "Repaso final del segundo parcial",

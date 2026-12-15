@@ -2264,7 +2264,7 @@
   "answer": 0,
   "explain": "Las cuatro son CNN, deconvolucional, RNN y Transformers.",
   "src": "Week 15 · Classification of artificial neural networks",
-  "page": 259
+  "page": 260
  },
  {
   "id": "w15-02",
@@ -2282,7 +2282,7 @@
   "answer": 0,
   "explain": "Los kernels suelen ser matrices cuadradas, como 3×3 o 4×4.",
   "src": "Week 15 · Convolutional layer",
-  "page": 267
+  "page": 268
  },
  {
   "id": "w15-03",
@@ -2300,7 +2300,7 @@
   "answer": 0,
   "explain": "El resultado de cada posición es un valor del mapa de salida.",
   "src": "Week 15 · Convolution",
-  "page": 268
+  "page": 269
  },
  {
   "id": "w15-04",
@@ -2316,7 +2316,7 @@
   "placeholder": "Escribe un número",
   "explain": "1·1 + 1·1 + 1·1 + 1·1 (esquinas y centro que coinciden) = 4.",
   "src": "Week 15 · Convolution",
-  "page": 268
+  "page": 269
  },
  {
   "id": "w15-05",
@@ -2332,7 +2332,7 @@
   "placeholder": "Escribe un número",
   "explain": "5 − 3 + 1 = 3: el mapa es de 3×3.",
   "src": "Week 15 · Convolution",
-  "page": 268
+  "page": 269
  },
  {
   "id": "w15-06",
@@ -2350,7 +2350,7 @@
   "answer": 0,
   "explain": "Cada píxel se multiplica por el peso que tiene encima y se suma.",
   "src": "Week 15 · Convolution - operation",
-  "page": 270
+  "page": 271
  },
  {
   "id": "w15-07",
@@ -2362,7 +2362,7 @@
   "answer": true,
   "explain": "Un filtro produce un mapa de salida; con dos filtros, W0 y W1, salen dos mapas.",
   "src": "Week 15 · Convolution for a RGB image",
-  "page": 271
+  "page": 272
  },
  {
   "id": "w15-08",
@@ -2380,7 +2380,7 @@
   "answer": 0,
   "explain": "Puede detectar bordes, patrones, texturas, colores o formas.",
   "src": "Week 15 · Activation map",
-  "page": 272
+  "page": 273
  },
  {
   "id": "w15-09",
@@ -2392,7 +2392,7 @@
   "answer": false,
   "explain": "Es al revés: primero rasgos simples, luego más complejos y abstractos.",
   "src": "Week 15 · Activation map",
-  "page": 273
+  "page": 274
  },
  {
   "id": "w15-10",
@@ -2414,7 +2414,7 @@
   ],
   "explain": "Los dos tipos son max pooling y average pooling.",
   "src": "Week 15 · Pooling layer",
-  "page": 275
+  "page": 276
  },
  {
   "id": "w15-11",
@@ -2430,7 +2430,7 @@
   "placeholder": "Escribe un número",
   "explain": "El máximo de 4, 9, 0 y 8 es 9.",
   "src": "Week 15 · Max pooling",
-  "page": 276
+  "page": 277
  },
  {
   "id": "w15-12",
@@ -2446,7 +2446,7 @@
   "placeholder": "Escribe un número",
   "explain": "(−1 − 6 − 4 − 5) / 4 = −16 / 4 = −4.",
   "src": "Week 15 · Max pooling & average pooling",
-  "page": 277
+  "page": 278
  },
  {
   "id": "w15-13",
@@ -2470,7 +2470,7 @@
    "8"
   ],
   "src": "Week 15 · Max pooling & average pooling",
-  "page": 277
+  "page": 278
  },
  {
   "id": "w15-14",
@@ -2488,7 +2488,7 @@
   "answer": 0,
   "explain": "Aplica una combinación lineal y una función de activación.",
   "src": "Week 15 · Fully connected layer",
-  "page": 278
+  "page": 279
  },
  {
   "id": "w15-15",
@@ -2504,7 +2504,7 @@
   "placeholder": "Escribe un número",
   "explain": "(7 − 3) / 2 + 1 = 3.",
   "src": "Week 15 · Stride",
-  "page": 279
+  "page": 280
  },
  {
   "id": "w15-16",
@@ -2522,7 +2522,7 @@
   "answer": 0,
   "explain": "Con un stride mayor, la salida es más pequeña.",
   "src": "Week 15 · Stride",
-  "page": 279
+  "page": 280
  },
  {
   "id": "w15-17",
@@ -2540,7 +2540,7 @@
   "answer": 0,
   "explain": "F es el tamaño del filtro y S el stride.",
   "src": "Week 15 · Some considerations when creating a CNN",
-  "page": 281
+  "page": 282
  },
  {
   "id": "w15-18",
@@ -2565,7 +2565,7 @@
   ],
   "explain": "TensorFlow y Keras se lanzaron en 2015.",
   "src": "Week 15 · TensorFlow",
-  "page": 282
+  "page": 283
  },
  {
   "id": "w15-19",
@@ -2581,7 +2581,7 @@
   "placeholder": "Escribe un número",
   "explain": "1000 / 10 = 100 iteraciones.",
   "src": "Week 15 · Training a Convolutional Neural Network in Python",
-  "page": 284
+  "page": 285
  },
  {
   "id": "w15-20",
@@ -2606,7 +2606,7 @@
   ],
   "explain": "En cada iteración se ajustan los pesos con un lote.",
   "src": "Week 15 · Training a Convolutional Neural Network in Python",
-  "page": 284
+  "page": 285
  },
  {
   "id": "w15-21",
@@ -2628,6 +2628,139 @@
   ],
   "explain": "Softmax es una función de activación, no un optimizador.",
   "src": "Week 15 · Optimizers in Keras",
-  "page": 286
+  "page": 287
+ },
+ {
+  "id": "w15-22",
+  "w": 15,
+  "topic": "Transfer learning",
+  "type": "mc",
+  "pts": 3,
+  "q": "¿Qué es el transfer learning?",
+  "options": [
+   "Usar un modelo previamente entrenado como punto de partida para otra tarea similar",
+   "Entrenar un modelo desde cero con más datos",
+   "Copiar los datos de un dataset a otro",
+   "Aumentar el número de muestras modificando las existentes"
+  ],
+  "answer": 0,
+  "explain": "Se aprovechan los pesos y características aprendidos en una tarea anterior.",
+  "src": "Week 15 · Transfer learning",
+  "page": 288
+ },
+ {
+  "id": "w15-23",
+  "w": 15,
+  "topic": "Transfer learning",
+  "type": "multi",
+  "pts": 3,
+  "q": "¿Por qué usar transfer learning? Marca todas las correctas.",
+  "options": [
+   "Es eficaz para entrenar con un dataset pequeño",
+   "Reduce el tiempo de entrenamiento",
+   "Funciona igual aunque las tareas no estén relacionadas",
+   "Elimina la necesidad de datos de prueba"
+  ],
+  "answer": [
+   0,
+   1
+  ],
+  "explain": "Si las tareas no están relacionadas, hay transferencia negativa.",
+  "src": "Week 15 · Why use transfer learning?",
+  "page": 290
+ },
+ {
+  "id": "w15-24",
+  "w": 15,
+  "topic": "Transfer learning",
+  "type": "tf",
+  "pts": 3,
+  "q": "Usar transfer learning entre tareas que no están relacionadas puede empeorar el rendimiento (transferencia negativa).",
+  "answer": true,
+  "explain": "Por eso solo se aplica cuando la tarea previa y la objetivo están relacionadas.",
+  "src": "Week 15 · Some considerations on transfer learning",
+  "page": 292
+ },
+ {
+  "id": "w15-25",
+  "w": 15,
+  "topic": "Estrategias",
+  "type": "match",
+  "pts": 4,
+  "q": "Relaciona cada estrategia de transfer learning con lo que hace.",
+  "pairs": [
+   [
+    "Extracción de características",
+    "Congela la base convolucional y solo entrena las capas densas nuevas"
+   ],
+   [
+    "Fine-tuning",
+    "Vuelve a entrenar algunas capas de la base del modelo preentrenado"
+   ]
+  ],
+  "explain": "La elección depende del tamaño de los datos y de la similitud de las tareas.",
+  "extra": [
+   "Entrena toda la red desde cero"
+  ],
+  "src": "Week 15 · Transfer learning strategies",
+  "page": 295
+ },
+ {
+  "id": "w15-26",
+  "w": 15,
+  "topic": "Bajo nivel",
+  "type": "mc",
+  "pts": 3,
+  "q": "¿Cuáles son ejemplos de características de bajo nivel?",
+  "options": [
+   "Esquinas, líneas y colores",
+   "Caras y ruedas completas",
+   "Las clases de salida",
+   "El tamaño del batch"
+  ],
+  "answer": 0,
+  "explain": "Las aprenden las primeras capas y sirven para casi cualquier tarea con imágenes.",
+  "src": "Week 15 · Low level features",
+  "page": 294
+ },
+ {
+  "id": "w15-27",
+  "w": 15,
+  "topic": "Data augmentation",
+  "type": "mc",
+  "pts": 3,
+  "q": "¿Qué es el data augmentation?",
+  "options": [
+   "Crear muestras nuevas modificando las existentes (brillo, contraste, rotación…)",
+   "Usar un modelo preentrenado",
+   "Reducir el tamaño de las imágenes con pooling",
+   "Agregar más capas a la red"
+  ],
+  "answer": 0,
+  "explain": "Aumenta el número de muestras del dataset.",
+  "src": "Week 15 · Data augmentation",
+  "page": 302
+ },
+ {
+  "id": "w15-28",
+  "w": 15,
+  "topic": "Data augmentation",
+  "type": "multi",
+  "pts": 3,
+  "q": "¿En qué escenarios es útil el data augmentation?",
+  "options": [
+   "Datasets pequeños",
+   "Evitar el sobreajuste",
+   "Mejorar la exactitud del modelo",
+   "Reducir el número de clases"
+  ],
+  "answer": [
+   0,
+   1,
+   2
+  ],
+  "explain": "Son los tres escenarios de la clase.",
+  "src": "Week 15 · When to use the data augmentation technique?",
+  "page": 304
  }
 ]
