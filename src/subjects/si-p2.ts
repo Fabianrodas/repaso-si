@@ -38,7 +38,7 @@ export const SI_P2: Subject = {
     { u: 12, dur: "20:43", seconds: 1243 },
     { u: 13, dur: "22:18", seconds: 1338 },
     { u: 14, dur: "24:48", seconds: 1489 },
-    { u: 15, dur: "13:52", seconds: 832 },
+    { u: 15, dur: "21:32", seconds: 1292 },
   ],
   youtube: {
     9: "j2D7OaOe_FU",
@@ -47,7 +47,7 @@ export const SI_P2: Subject = {
     12: "PreNRciDnsU",
     13: "VlPg-G4KK-A",
     14: "QweJ7y9s7RE",
-    15: "kVsAQxX1L-s",
+    15: "jZF57_dtiFg",
   },
   slideCount: 305,
   unitPages: { 9: 2, 10: 30, 11: 65, 12: 88, 13: 138, 14: 197, 15: 258 },
